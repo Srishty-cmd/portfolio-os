@@ -174,9 +174,15 @@ body {
   animation: marquee 32s linear infinite;
 }
 
+@keyframes row-in {
+  from { opacity: 0; transform: translateX(-10px); }
+  to { opacity: 1; transform: none; }
+}
+.feed-row { animation: row-in 0.45s ease-out both; }
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .glitch::before, .glitch::after, .marquee { animation: none; }
+  .glitch::before, .glitch::after, .marquee, .feed-row { animation: none; }
 }
 
 /* accessibility */

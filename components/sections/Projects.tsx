@@ -116,7 +116,13 @@ type CardData = {
   note?: string;
 };
 
-function ProjectCard({ c }: { c: CardData }) {
+function ProjectCard({
+  c,
+  className = "",
+}: {
+  c: CardData;
+  className?: string;
+}) {
   const [caseOpen, setCaseOpen] = useState(false);
   const mx = useMotionValue(0);
   const my = useMotionValue(0);
@@ -131,7 +137,7 @@ function ProjectCard({ c }: { c: CardData }) {
   const acc = ACCENTS[c.idx % ACCENTS.length];
 
   return (
-    <div style={{ perspective: 900 }} data-r>
+    <div style={{ perspective: 900 }} data-r className={className}>
       <motion.article
         style={{ rotateX: rx, rotateY: ry, transformStyle: "preserve-3d" }}
         onMouseMove={(e) => {
@@ -144,7 +150,7 @@ function ProjectCard({ c }: { c: CardData }) {
           mx.set(0);
           my.set(0);
         }}
-        className="panel panel-hover flex h-full flex-col p-5"
+        className="group panel panel-hover flex h-full flex-col p-5"
       >
         <div className="relative -mx-5 -mt-5 mb-4 h-32 shrink-0 overflow-hidden border-b border-line">
           {c.image ? (
@@ -153,7 +159,7 @@ function ProjectCard({ c }: { c: CardData }) {
               alt={`${c.name} screenshot`}
               fill
               sizes="(min-width:1024px) 33vw, 100vw"
-              className="object-cover"
+              className="object-cover transition-transform duration-500 ease-out group-hover:scale-105"
             />
           ) : (
             <div
@@ -210,7 +216,7 @@ function ProjectCard({ c }: { c: CardData }) {
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={() => sfx.beep()}
-                className="border border-lime bg-lime/10 px-3 py-1.5 font-bold text-lime transition hover:bg-lime hover:text-void"
+                className="border border-lime bg-lime/10 px-3 py-1.5 font-bold text-lime transition hover:bg-lime hover:text-void active:scale-95"
               >
                 [ CODE ↗ ]
               </a>
@@ -221,7 +227,7 @@ function ProjectCard({ c }: { c: CardData }) {
                   sfx.beep();
                   setCaseOpen(true);
                 }}
-                className="border border-coral/70 px-3 py-1.5 text-coral transition hover:bg-coral hover:text-void"
+                className="border border-coral/70 px-3 py-1.5 text-coral transition hover:bg-coral hover:text-void active:scale-95"
               >
                 [ CASE FILE ]
               </button>
@@ -232,7 +238,7 @@ function ProjectCard({ c }: { c: CardData }) {
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={() => sfx.beep()}
-                className="border border-violet px-3 py-1.5 text-violet transition hover:bg-violet hover:text-void"
+                className="border border-violet px-3 py-1.5 text-violet transition hover:bg-violet hover:text-void active:scale-95"
               >
                 [ LIVE ↗ ]
               </a>
@@ -282,10 +288,11 @@ function Feed() {
           aria-label="Recent GitHub activity"
           className="feed-scroll max-h-72 divide-y divide-line overflow-y-auto pr-2 font-mono text-xs sm:text-sm"
         >
-          {data?.feed.map((e) => (
+          {data?.feed.map((e, i) => (
             <li
               key={e.id}
-              className={`flex flex-wrap items-center gap-x-4 gap-y-1 py-2.5 ${fresh.includes(e.id) ? "bg-lime/10" : ""}`}
+              style={{ animationDelay: `${Math.min(i, 10) * 50}ms` }}
+              className={`feed-row flex flex-wrap items-center gap-x-4 gap-y-1 py-2.5 ${fresh.includes(e.id) ? "bg-lime/10" : ""}`}
             >
               <span className="w-14 text-violet">{e.kind}</span>
               <a
@@ -379,7 +386,11 @@ export default function Projects() {
         <SectionTitle idx="04" tag="BUILDS" title="PROJECTS // LIVE" />
         <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
           {cards.map((c) => (
-            <ProjectCard key={c.key} c={c} />
+            <ProjectCard
+              key={c.key}
+              c={c}
+              className={c.idx === 2 ? "md:col-span-2 lg:col-span-1" : ""}
+            />
           ))}
         </div>
 
