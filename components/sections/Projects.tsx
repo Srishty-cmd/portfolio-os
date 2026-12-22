@@ -216,6 +216,16 @@ function Card({ f, repo, loading, idx }: { f: (typeof FEATURED)[number]; repo?: 
               </span>
             ))}
           </div>
+          {f.facts && (
+            <dl className="mt-4 grid gap-2 font-mono text-xs">
+              {f.facts.map(([k, v]) => (
+                <div key={k} className="border border-line bg-void/50 p-2">
+                  <dt className="text-violet">{k}</dt>
+                  <dd className="text-ice">{v}</dd>
+                </div>
+              ))}
+            </dl>
+          )}
         </div>
 
         <div style={{ transform: "translateZ(20px)" }} className="mt-5 border-t border-line pt-3">
@@ -333,11 +343,9 @@ export default function Projects() {
             statusClass="text-lime"
             title={FLAGSHIP.type}
             blurb={FLAGSHIP.summary}
-            facts={[
-              ["ROLE", FLAGSHIP.role],
-              ["COMPANY", FLAGSHIP.org],
-            ]}
-            note="Company project — no public repository"
+            stack={FLAGSHIP.stack}
+            facts={FLAGSHIP.facts}
+            note={`${FLAGSHIP.org} · no public repository`}
           />
         </div>
 

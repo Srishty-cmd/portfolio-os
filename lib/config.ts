@@ -53,6 +53,7 @@ export const FEATURED: {
   blurb: string;
   stack: string[];
   image?: string;
+  facts?: [string, string][];
   caseStudy?: CaseStudy;
 }[] = [
   {
@@ -61,7 +62,11 @@ export const FEATURED: {
     title: "MeetCircle",
     blurb:
       "Community event platform for discovering and organizing meetups, sports and local events — event creation, dashboard management, participant tracking and REST APIs.",
-    stack: ["React", "Node.js", "REST API"],
+    stack: ["React", "Node.js", "Express", "MongoDB", "Socket.IO", "JWT"],
+    facts: [
+      ["BUILT", "Auth, events, dashboard, group chat, Jitsi video meetings"],
+      ["NEXT", "Deployment with sample data and a demo login"],
+    ],
     caseStudy: {
       tagline: "A platform for discovering and organizing meetups, sports and local events.",
       features: [
@@ -219,4 +224,9 @@ export const FLAGSHIP = {
   status: "IN DEVELOPMENT · HEADING TO PRODUCTION",
   summary:
     "An ERP-based system for schools, built as a live project at Techcoder Software. It is currently in development and is soon to go live in production.",
+  stack: ["ERP", "Full-stack", "Schools"],
+  facts: [
+    ["ROLE", "Full Stack Engineer at Techcoder Software"],
+    ["NEXT", "Go live in production"],
+  ] as [string, string][],
 };
