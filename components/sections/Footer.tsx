@@ -1,4 +1,5 @@
 import { PROFILE } from "@/lib/config";
+import VisitorCounter from "../VisitorCounter";
 
 export default function Footer() {
   return (
@@ -7,6 +8,7 @@ export default function Footer() {
         <span>
           © 2026 {PROFILE.name} — built with Next.js · Three.js · GSAP · Motion
         </span>
+        <VisitorCounter />
         <span className="flex items-center gap-2 text-lime">
           <span className="h-1.5 w-1.5 animate-ping rounded-full bg-lime" />
           [NODE_STATUS: ONLINE]
