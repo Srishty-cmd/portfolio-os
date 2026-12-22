@@ -27,8 +27,8 @@ export const viewport: Viewport = { themeColor: "#04060a" };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${grotesk.variable} ${jb.variable} ${vt.variable}`}>
-      <body>
+    <html lang="en" suppressHydrationWarning className={`${grotesk.variable} ${jb.variable} ${vt.variable}`}>
+      <body suppressHydrationWarning>
         <a href="#home" className="skip-link">Skip to content</a>
         {children}
       </body>
