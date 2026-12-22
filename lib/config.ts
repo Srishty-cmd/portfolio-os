@@ -12,8 +12,8 @@ export const PROFILE = {
   linkedin: "https://www.linkedin.com/in/srishty-3b6390324/",
   // Set NEXT_PUBLIC_CONTACT_EMAIL in .env.local — kept out of the repo on purpose.
   email: process.env.NEXT_PUBLIC_CONTACT_EMAIL ?? "",
-  // Put your résumé at public/resume.pdf and set NEXT_PUBLIC_RESUME_URL=/resume.pdf to enable the button.
-  resume: process.env.NEXT_PUBLIC_RESUME_URL ?? "",
+  // Résumé lives at public/resume.pdf (replace the file to update it).
+  resume: process.env.NEXT_PUBLIC_RESUME_URL ?? "/resume.pdf",
 } as const;
 
 export const NAV = [
@@ -28,12 +28,12 @@ export const NAV = [
 ] as const;
 
 export const SKILLS: { group: string; tag: string; items: string[] }[] = [
-  { group: "FRONTEND", tag: "UI", items: ["React", "Next.js", "TypeScript", "JavaScript", "Tailwind CSS", "HTML / CSS"] },
-  { group: "BACKEND", tag: "API", items: ["Node.js", "Express", "REST APIs", "Auth / JWT"] },
-  { group: "DATA", tag: "DB", items: ["MongoDB", "Mongoose"] },
-  { group: "CORE CS", tag: "CS", items: ["C", "C++", "DSA", "Git / GitHub"] },
-  { group: "MOBILE", tag: "APP", items: ["React Native", "Expo"] },
-  { group: "TOOLS & CLOUD", tag: "OPS", items: ["Thunder Client", "DevOps", "AWS"] },
+  { group: "LANGUAGES", tag: "LANG", items: ["C", "C++", "Java", "JavaScript", "SQL", "TypeScript"] },
+  { group: "FRONTEND", tag: "UI", items: ["HTML5", "CSS3", "React.js", "Next.js", "Tailwind CSS"] },
+  { group: "BACKEND", tag: "API", items: ["Node.js", "Express.js", "REST APIs"] },
+  { group: "DATABASES", tag: "DB", items: ["MongoDB", "MySQL"] },
+  { group: "TOOLS", tag: "OPS", items: ["Git", "GitHub", "Postman", "Thunder Client", "VS Code", "Canva"] },
+  { group: "CLOUD & DEVOPS", tag: "CLOUD", items: ["AWS", "DevOps"] },
 ];
 
 /** Curated cards. Live stats (language, stars, last push) merge in from the GitHub API by repo name. */
@@ -41,37 +41,41 @@ export const FEATURED: { repo: string; title: string; blurb: string; stack: stri
   {
     repo: "meetcircle",
     title: "MeetCircle",
-    blurb: "Full-stack app with a React frontend and a Node.js backend.",
-    stack: ["React", "Node.js"],
+    blurb:
+      "Community event platform for discovering and organizing meetups, sports and local events — event creation, dashboard management, participant tracking and REST APIs.",
+    stack: ["React", "Node.js", "REST API"],
   },
   {
     repo: "Mockmate",
     title: "MockMate.AI",
-    blurb: "AI-flavoured mock-practice web app.",
-    stack: ["JavaScript", "AI"],
+    blurb:
+      "AI voice-interview practice app. React + Spline 3D frontend; Express/MongoDB backend with OpenAI, résumé parsing (PDF/DOCX) and PDF export.",
+    stack: ["React", "OpenAI", "Express", "MongoDB"],
   },
   {
     repo: "RetailOne",
     title: "RetailOne",
-    blurb: "Retail / commerce application built in TypeScript.",
-    stack: ["TypeScript"],
+    blurb:
+      "Full-stack retail application: React + Redux dashboard with charts, and an Express/MongoDB API with JWT auth and Redis, containerised with Docker Compose.",
+    stack: ["React", "Redux", "Express", "MongoDB", "Redis", "Docker"],
   },
   {
     repo: "mealnest",
     title: "MealNest",
-    blurb: "Meal-focused web application.",
-    stack: ["JavaScript"],
+    blurb:
+      "Full-stack web app with a React frontend using Socket.IO for real-time updates, and an Express API with JWT auth and email notifications.",
+    stack: ["React", "Socket.IO", "Express", "MongoDB"],
   },
   {
     repo: "Social-Feed",
     title: "Social Feed",
-    blurb: "Social feed interface with posts and interactions.",
-    stack: ["JavaScript"],
+    blurb: "Full-stack social feed application with separate frontend and backend codebases.",
+    stack: ["JavaScript", "Full-stack"],
   },
   {
     repo: "Astratech_AI",
     title: "AstraTech AI",
-    blurb: "Next.js 15 (App Router) + TypeScript site for a developer community and academy.",
+    blurb: "Next.js 15 (App Router) + TypeScript site for AstraTech AI, a developer community and academy in Jamshedpur.",
     stack: ["Next.js", "TypeScript", "Tailwind"],
   },
 ];
@@ -97,7 +101,9 @@ export const EXPERIENCE: Role[] = [
     start: "Sep 2026",
     end: "Present",
     place: "Jamshedpur, Jharkhand, India",
-    points: [],
+    points: [
+      "Working on iSkoolMate — an ERP-based school management system, currently in development and soon to go live in production.",
+    ],
     current: true,
   },
   {
@@ -106,7 +112,11 @@ export const EXPERIENCE: Role[] = [
     start: "Apr 2026",
     end: "Jul 2026",
     place: "",
-    points: ["Gained hands-on experience with Git, project workflows, and real-world development practices."],
+    points: [
+      "Developed responsive applications using React.js and Node.js.",
+      "Worked on frontend UI, backend APIs, debugging and database integration.",
+      "Gained hands-on experience with Git, project workflows, and real-world development practices.",
+    ],
   },
 ];
 
@@ -171,3 +181,10 @@ export const LANGUAGES = [
 
 /** Certifications: none listed on LinkedIn → section intentionally omitted until added. */
 export const CERTIFICATIONS: { name: string; issuer: string; year: string }[] = [];
+
+/** From résumé (Srishty_Resume.pdf) */
+export const ACHIEVEMENTS = [
+  "Runners-up at college internal SIH Hackathon",
+  "Participated in Hack Horizon 2.0 Hackathon",
+];
+export const INTERESTS = ["Backend Engineering", "Full-Stack Development", "Cloud Computing", "Software Architecture"];
