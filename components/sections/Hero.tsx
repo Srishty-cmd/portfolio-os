@@ -138,7 +138,7 @@ export default function Hero({ ready }: { ready: boolean }) {
 
         <div className="relative h-[420px] sm:h-[520px] lg:h-[640px]">
           <div className="absolute left-2 top-2 z-10 font-mono text-[10px] text-lime/70">[3D_CORE // CLICK THE ROBOT]</div>
-          <div className="absolute bottom-2 right-2 z-10 font-mono text-[10px] text-violet/80">TRACKING: POINTER</div>
+          <div className="absolute bottom-2 right-2 z-10 font-mono text-[10px] text-violet">TRACKING: POINTER</div>
           {ready && <RobotScene reduced={reduced} />}
         </div>
       </div>

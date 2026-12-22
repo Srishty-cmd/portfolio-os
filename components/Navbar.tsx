@@ -58,7 +58,7 @@ export default function Navbar() {
 
       <div className="border-b border-line bg-void/75 backdrop-blur-md">
         <div className="mx-auto flex h-14 max-w-7xl items-center justify-between px-4 sm:px-6">
-          <button onClick={() => go("home")} className="group flex items-center gap-2 font-mono" aria-label="Home">
+          <button onClick={() => go("home")} className="group flex items-center gap-2 font-mono" aria-label="SRISHTY.OS home">
             <span className="flex h-8 w-8 items-center justify-center border border-lime text-lime transition group-hover:bg-lime group-hover:text-void">
               &gt;_
             </span>
@@ -97,14 +97,14 @@ export default function Navbar() {
                 setMuted(!muted);
                 if (muted) sfx.beep();
               }}
-              aria-label={muted ? "Unmute sound" : "Mute sound"}
+              aria-label={muted ? "SND:OFF — click to unmute sound" : "SND:ON — click to mute sound"}
               className="h-8 border border-line px-2 font-mono text-[11px] text-dim transition hover:border-lime hover:text-lime"
             >
               {muted ? "SND:OFF" : "SND:ON"}
             </button>
             <button
               onClick={() => window.dispatchEvent(new Event("toggle-terminal"))}
-              aria-label="Open terminal (press backtick)"
+              aria-label=">_ open terminal (press backtick)"
               title="Terminal  ( ` )"
               className="h-8 border border-line px-2 font-mono text-[11px] text-dim transition hover:border-violet hover:text-violet"
             >
