@@ -120,7 +120,7 @@ function GridFloor() {
   useFrame((_, dt) => {
     if (ref.current) ref.current.position.z = (ref.current.position.z + dt * 0.6) % 1;
   });
-  return <gridHelper ref={ref} args={[60, 60, LIME, "#16240f"]} position={[0, -2.6, 0]} />;
+  return <gridHelper ref={ref} args={[60, 60, "#2c4a14", "#16240f"]} position={[0, -2.6, 0]} />;
 }
 
 export default function RobotScene({ reduced }: { reduced: boolean }) {

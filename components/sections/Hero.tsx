@@ -61,7 +61,7 @@ export default function Hero({ ready }: { ready: boolean }) {
   ];
 
   return (
-    <section id="home" className="relative flex min-h-[calc(100vh-3.5rem)] items-center overflow-hidden pt-24">
+    <section id="home" className="relative flex min-h-[calc(100vh-3.5rem)] items-center overflow-hidden pb-16 pt-24">
       <div className="absolute inset-0 -z-10 bg-grid opacity-60" />
       <div className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_70%_40%,rgba(139,92,255,0.18),transparent_60%)]" />
 
