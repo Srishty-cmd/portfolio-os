@@ -178,3 +178,24 @@ body {
   html { scroll-behavior: auto; }
   .glitch::before, .glitch::after, .marquee { animation: none; }
 }
+
+/* accessibility */
+:focus-visible {
+  outline: 2px solid #b6ff3b;
+  outline-offset: 2px;
+}
+.skip-link {
+  position: fixed;
+  left: 8px;
+  top: -60px;
+  z-index: 200;
+  background: #b6ff3b;
+  color: #04060a;
+  padding: 8px 14px;
+  font-family: var(--font-jb), monospace;
+  font-size: 12px;
+  font-weight: 700;
+}
+.skip-link:focus {
+  top: 8px;
+}

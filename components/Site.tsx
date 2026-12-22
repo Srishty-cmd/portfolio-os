@@ -13,6 +13,7 @@ import Skills from "./sections/Skills";
 import Projects from "./sections/Projects";
 import Contact from "./sections/Contact";
 import Footer from "./sections/Footer";
+import Terminal from "./Terminal";
 
 export default function Site() {
   const [ready, setReady] = useState(false);
@@ -34,6 +35,7 @@ export default function Site() {
         <Contact />
       </main>
       <Footer />
+      <Terminal />
     </GithubProvider>
   );
 }

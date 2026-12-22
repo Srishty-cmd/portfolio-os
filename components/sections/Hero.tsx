@@ -103,6 +103,17 @@ export default function Hero({ ready }: { ready: boolean }) {
             >
               [ GITHUB ↗ ]
             </a>
+            {PROFILE.resume && (
+              <a
+                href={PROFILE.resume}
+                download
+                onMouseEnter={() => sfx.blip()}
+                onClick={() => sfx.beep()}
+                className="border border-coral/60 px-6 py-3 tracking-widest text-coral transition hover:bg-coral hover:text-void"
+              >
+                [ RÉSUMÉ ↓ ]
+              </a>
+            )}
             <a
               href={PROFILE.linkedin}
               target="_blank"

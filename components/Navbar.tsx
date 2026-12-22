@@ -102,6 +102,14 @@ export default function Navbar() {
             >
               {muted ? "SND:OFF" : "SND:ON"}
             </button>
+            <button
+              onClick={() => window.dispatchEvent(new Event("toggle-terminal"))}
+              aria-label="Open terminal (press backtick)"
+              title="Terminal  ( ` )"
+              className="h-8 border border-line px-2 font-mono text-[11px] text-dim transition hover:border-violet hover:text-violet"
+            >
+              &gt;_
+            </button>
             <a
               href={PROFILE.github}
               target="_blank"

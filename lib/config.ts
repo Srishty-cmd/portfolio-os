@@ -12,6 +12,8 @@ export const PROFILE = {
   linkedin: "https://www.linkedin.com/in/srishty-3b6390324/",
   // Set NEXT_PUBLIC_CONTACT_EMAIL in .env.local — kept out of the repo on purpose.
   email: process.env.NEXT_PUBLIC_CONTACT_EMAIL ?? "",
+  // Put your résumé at public/resume.pdf and set NEXT_PUBLIC_RESUME_URL=/resume.pdf to enable the button.
+  resume: process.env.NEXT_PUBLIC_RESUME_URL ?? "",
 } as const;
 
 export const NAV = [
