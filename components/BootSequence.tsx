@@ -23,13 +23,13 @@ export default function BootSequence({ onDone }: { onDone: () => void }) {
   const [phase, setPhase] = useState<"idle" | "booting" | "done">("idle");
   const tl = useRef<gsap.core.Timeline | null>(null);
 
-  // returning visitor in the same session → skip silently
+  // every load/refresh replays the boot; only the plain (no-motion) view skips it
   useEffect(() => {
     loadMuted();
     loadPlain();
-    if (getPlain() || sessionStorage.getItem("sr-booted")) {
+    if (getPlain()) {
       document.body.style.overflow = "";
-      // eslint-disable-next-line react-hooks/set-state-in-effect -- sessionStorage only exists client-side
+      // eslint-disable-next-line react-hooks/set-state-in-effect -- plain flag only exists client-side
       setPhase("done");
       onDone();
     } else {
@@ -48,7 +48,6 @@ export default function BootSequence({ onDone }: { onDone: () => void }) {
       duration: 0.8,
       ease: "power4.inOut",
       onComplete: () => {
-        sessionStorage.setItem("sr-booted", "1");
         document.body.style.overflow = "";
         setPhase("done");
         onDone();
@@ -207,8 +206,7 @@ export default function BootSequence({ onDone }: { onDone: () => void }) {
             <button
               onClick={() => {
                 setPlain(true);
-                sessionStorage.setItem("sr-booted", "1");
-                document.body.style.overflow = "";
+                        document.body.style.overflow = "";
                 setPhase("done");
                 onDone();
               }}
