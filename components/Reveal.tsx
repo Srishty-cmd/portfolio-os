@@ -9,7 +9,7 @@ export default function Reveal({ children, className = "" }: { children: React.R
 
   useEffect(() => {
     const { gsap } = getGsap();
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if ((window.matchMedia("(prefers-reduced-motion: reduce)").matches || document.documentElement.classList.contains("plain"))) return;
     const ctx = gsap.context(() => {
       gsap.from("[data-r]", {
         y: 36,

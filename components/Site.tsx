@@ -13,6 +13,7 @@ import Skills from "./sections/Skills";
 import Projects from "./sections/Projects";
 import Contact from "./sections/Contact";
 import Footer from "./sections/Footer";
+import RecruiterStrip from "./sections/RecruiterStrip";
 import Terminal from "./Terminal";
 
 export default function Site() {
@@ -26,6 +27,7 @@ export default function Site() {
       <Navbar />
       <main>
         <Hero ready={ready} />
+        <RecruiterStrip />
         <About />
         <Experience />
         <Skills />

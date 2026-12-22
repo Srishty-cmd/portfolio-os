@@ -17,7 +17,7 @@ export default function Timeline({ roles, accent = "lime" }: { roles: Role[]; ac
 
   useEffect(() => {
     const { gsap } = getGsap();
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    if ((window.matchMedia("(prefers-reduced-motion: reduce)").matches || document.documentElement.classList.contains("plain"))) {
       gsap.set(fill.current, { scaleY: 1 });
       return;
     }

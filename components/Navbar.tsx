@@ -5,6 +5,7 @@ import { AnimatePresence, motion } from "motion/react";
 import { NAV, PROFILE } from "@/lib/config";
 import { getMuted, initAudio, setMuted, sfx, subscribeMuted } from "@/lib/sound";
 import { useGithub } from "./GithubProvider";
+import { getPlain, setPlain, subscribePlain } from "@/lib/prefs";
 
 export default function Navbar() {
   const [active, setActive] = useState<string>("home");
@@ -12,6 +13,7 @@ export default function Navbar() {
   const [clock, setClock] = useState("--:--:--");
   const muted = useSyncExternalStore(subscribeMuted, getMuted, () => false);
   const { data } = useGithub();
+  const plain = useSyncExternalStore(subscribePlain, getPlain, () => false);
 
   useEffect(() => {
     const tick = () => setClock(new Date().toLocaleTimeString("en-GB", { hour12: false }));
@@ -101,6 +103,19 @@ export default function Navbar() {
               className="h-8 border border-line px-2 font-mono text-[11px] text-dim transition hover:border-lime hover:text-lime"
             >
               {muted ? "SND:OFF" : "SND:ON"}
+            </button>
+            <button
+              onClick={() => {
+                initAudio();
+                sfx.beep();
+                setPlain(!plain);
+              }}
+              aria-pressed={plain}
+              aria-label="PLAIN — toggle plain view (no 3D, no motion effects)"
+              title="Plain view: no 3D, no motion effects"
+              className={`hidden h-8 border px-2 font-mono text-[11px] transition sm:block ${plain ? "border-lime bg-lime/10 text-lime" : "border-line text-dim hover:border-lime hover:text-lime"}`}
+            >
+              PLAIN
             </button>
             <button
               onClick={() => window.dispatchEvent(new Event("toggle-terminal"))}

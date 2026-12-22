@@ -4,6 +4,8 @@ import dynamic from "next/dynamic";
 import { useEffect, useState, useSyncExternalStore } from "react";
 import { PROFILE } from "@/lib/config";
 import { initAudio, sfx } from "@/lib/sound";
+import { getPlain, hasWebGL, subscribePlain } from "@/lib/prefs";
+import StaticRobot from "../StaticRobot";
 import { useGithub } from "../GithubProvider";
 
 const RobotScene = dynamic(() => import("../three/RobotScene"), {
@@ -48,6 +50,8 @@ export default function Hero({ ready }: { ready: boolean }) {
   const role = useTyped(ROLES);
   const { data } = useGithub();
   const reduced = useSyncExternalStore(reducedStore.sub, reducedStore.get, () => false);
+  const plain = useSyncExternalStore(subscribePlain, getPlain, () => false);
+  const webgl = useSyncExternalStore(() => () => {}, hasWebGL, () => true);
 
   const stats = [
     { k: "PUBLIC_REPOS", v: data?.user?.repos ?? "--", c: "text-lime" },
@@ -57,7 +61,7 @@ export default function Hero({ ready }: { ready: boolean }) {
   ];
 
   return (
-    <section id="home" className="relative flex min-h-screen items-center overflow-hidden pt-24">
+    <section id="home" className="relative flex min-h-[calc(100vh-3.5rem)] items-center overflow-hidden pt-24">
       <div className="absolute inset-0 -z-10 bg-grid opacity-60" />
       <div className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_70%_40%,rgba(139,92,255,0.18),transparent_60%)]" />
 
@@ -137,9 +141,9 @@ export default function Hero({ ready }: { ready: boolean }) {
         </div>
 
         <div className="relative h-[420px] sm:h-[520px] lg:h-[640px]">
-          <div className="absolute left-2 top-2 z-10 font-mono text-[10px] text-lime/70">[3D_CORE // CLICK THE ROBOT]</div>
+          <div className="absolute left-2 top-2 z-10 font-mono text-[10px] text-lime/70">{plain || !webgl ? "[STATIC_CORE]" : "[3D_CORE // CLICK THE ROBOT]"}</div>
           <div className="absolute bottom-2 right-2 z-10 font-mono text-[10px] text-violet">TRACKING: POINTER</div>
-          {ready && <RobotScene reduced={reduced} />}
+          {ready && (plain || !webgl ? <StaticRobot /> : <RobotScene reduced={reduced} />)}
         </div>
       </div>
     </section>

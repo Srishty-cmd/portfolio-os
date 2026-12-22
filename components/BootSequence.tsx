@@ -4,6 +4,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { getGsap } from "@/lib/gsap";
 import { initAudio, loadMuted, sfx } from "@/lib/sound";
 import { PROFILE } from "@/lib/config";
+import { getPlain, loadPlain, setPlain } from "@/lib/prefs";
 
 const LINES: { text: string; ok?: boolean }[] = [
   { text: "SRISHTY.OS v1.0 // cold start" },
@@ -25,7 +26,8 @@ export default function BootSequence({ onDone }: { onDone: () => void }) {
   // returning visitor in the same session → skip silently
   useEffect(() => {
     loadMuted();
-    if (sessionStorage.getItem("sr-booted")) {
+    loadPlain();
+    if (getPlain() || sessionStorage.getItem("sr-booted")) {
       document.body.style.overflow = "";
       // eslint-disable-next-line react-hooks/set-state-in-effect -- sessionStorage only exists client-side
       setPhase("done");
@@ -198,7 +200,21 @@ export default function BootSequence({ onDone }: { onDone: () => void }) {
           </button>
         )}
         {phase === "idle" && (
-          <p className="font-mono text-[11px] text-dim">🔊 sound on · you can mute anytime from the navbar</p>
+          <div className="flex flex-col items-center gap-2 font-mono text-[11px] text-dim">
+            <p>🔊 sound on · you can mute anytime from the navbar</p>
+            <button
+              onClick={() => {
+                setPlain(true);
+                sessionStorage.setItem("sr-booted", "1");
+                document.body.style.overflow = "";
+                setPhase("done");
+                onDone();
+              }}
+              className="text-dim underline underline-offset-4 hover:text-lime"
+            >
+              skip intro · view plain version
+            </button>
+          </div>
         )}
       </div>
     </div>

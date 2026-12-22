@@ -199,3 +199,13 @@ body {
 .skip-link:focus {
   top: 8px;
 }
+
+/* plain view: no decoration, no motion */
+html.plain .scanlines,
+html.plain .glitch::before,
+html.plain .glitch::after { display: none; }
+html.plain *, html.plain *::before, html.plain *::after {
+  animation: none !important;
+  transition: none !important;
+}
+html.plain { scroll-behavior: auto; }
