@@ -3,7 +3,7 @@ import VisitorCounter from "../VisitorCounter";
 
 export default function Footer() {
   return (
-    <footer className="border-t border-line bg-void/70 py-8 font-mono text-xs text-dim">
+    <footer className="border-t border-line bg-void py-8 font-mono text-xs text-dim">
       <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-3 px-4 sm:flex-row sm:px-6">
         <span>
           © 2026 {PROFILE.name} — built with Next.js · Three.js · GSAP · Motion
