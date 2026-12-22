@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Reveal, { SectionTitle } from "../Reveal";
 import { PROFILE } from "@/lib/config";
 
@@ -41,6 +42,11 @@ export default function About() {
 
           <div data-r className="panel p-6 lg:col-span-5">
             <div className="mb-4 font-mono text-xs text-lime">[ PROFILE_MANIFEST ]</div>
+            {PROFILE.photo && (
+              <div className="relative mb-4 aspect-square w-40 overflow-hidden border border-lime/50 shadow-[0_0_20px_rgba(182,255,59,0.2)]">
+                <Image src={PROFILE.photo} alt="Srishty" fill sizes="160px" className="object-cover" />
+              </div>
+            )}
             <dl className="divide-y divide-line font-mono text-sm">
               {FACTS.map(([k, v]) => (
                 <div key={k} className="flex items-center justify-between gap-4 py-3">

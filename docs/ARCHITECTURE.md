@@ -149,10 +149,18 @@ Copy `.env.example` → `.env.local`. `.env*` is git-ignored (except the example
 | 5 Verify (Edge headless at 390/1024/1440: no JS errors, no overflow; Lighthouse mobile: Perf 98 · A11y 96→fixed · BP 100 · SEO 100) | ✅ done |
 | 6 Deploy (Vercel + env vars) | ⏸ deferred by owner |
 
-### Owner to-do (content that cannot be sourced automatically)
-- Techcoder responsibilities (bullets) · real blurbs for RetailOne / MealNest / Social Feed · live-demo URLs (set repo "Website" on GitHub)
-- Résumé: drop `public/resume.pdf` and set `NEXT_PUBLIC_RESUME_URL=/resume.pdf`
-- Contact delivery: Resend API key + `CONTACT_TO` in `.env.local` (form falls back to mailto until then)
+### Added in the credibility pass
+- **RecruiterStrip** under the hero: résumé · LinkedIn · GitHub · reveal-email (visible without scrolling)
+- **Plain view** (`lib/prefs.ts`): navbar `PLAIN` toggle or "skip intro · view plain version" on boot → no 3D, no motion, no intro; persisted. Also auto-fallback to a static SVG robot if WebGL is unavailable
+- **Projects**: flagship card (iSkoolMate), thumbnail slot per project (`image` in `FEATURED`, otherwise a generated poster), **CASE FILE** modal (MeetCircle) written only from facts in the repo + résumé
+- Themed **404**, **GitHub Actions CI** (tsc · lint · build)
+
+### Owner to-do
+- Project screenshots → `public/projects/<name>.png`, then set `image` in `lib/config.ts` (`FEATURED`)
+- Profile photo → `public/me.jpg` and `NEXT_PUBLIC_PHOTO_URL=/me.jpg`
+- Newer résumé (current `public/resume.pdf` shows phone + email in plain text)
+- Contact delivery: Resend key + `CONTACT_TO` in `.env.local`
+- Live-demo URLs (GitHub repo "Website" field) · case files for MockMate / RetailOne when ready
 
 ## 10. Git workflow
 - `main` is the deployable branch; commits are small and conventional (`feat:`, `fix:`, `docs:`, `chore:`).

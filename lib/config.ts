@@ -14,6 +14,8 @@ export const PROFILE = {
   email: process.env.NEXT_PUBLIC_CONTACT_EMAIL ?? "",
   // Résumé lives at public/resume.pdf (replace the file to update it).
   resume: process.env.NEXT_PUBLIC_RESUME_URL ?? "/resume.pdf",
+  // Optional profile photo: put it at public/me.jpg and set NEXT_PUBLIC_PHOTO_URL=/me.jpg
+  photo: process.env.NEXT_PUBLIC_PHOTO_URL ?? "",
 } as const;
 
 export const NAV = [
@@ -37,13 +39,50 @@ export const SKILLS: { group: string; tag: string; items: string[] }[] = [
 ];
 
 /** Curated cards. Live stats (language, stars, last push) merge in from the GitHub API by repo name. */
-export const FEATURED: { repo: string; title: string; blurb: string; stack: string[] }[] = [
+export type CaseStudy = {
+  tagline: string;
+  features: string[];
+  architecture: string[];
+  contribution: string[];
+};
+
+/** Optional `image`: put a screenshot in public/projects/ and set e.g. "/projects/meetcircle.png". */
+export const FEATURED: {
+  repo: string;
+  title: string;
+  blurb: string;
+  stack: string[];
+  image?: string;
+  caseStudy?: CaseStudy;
+}[] = [
   {
     repo: "meetcircle",
     title: "MeetCircle",
     blurb:
       "Community event platform for discovering and organizing meetups, sports and local events — event creation, dashboard management, participant tracking and REST APIs.",
     stack: ["React", "Node.js", "REST API"],
+    caseStudy: {
+      tagline: "A platform for discovering and organizing meetups, sports and local events.",
+      features: [
+        "User accounts with JWT authentication and hashed passwords",
+        "Event creation, event list and event detail pages",
+        "Personal dashboard with event management and participant tracking",
+        "Interest groups with real-time group messaging (Socket.IO)",
+        "Event preparation module for planning an event before it happens",
+        "Video meetings through a Jitsi integration; file uploads via Multer",
+      ],
+      architecture: [
+        "React (React Router, Axios) single-page frontend with responsive CSS",
+        "Express REST API organised into routes → controllers → models, with auth middleware",
+        "MongoDB via Mongoose — models: User, Event, EventPrep, Group, Message",
+        "Socket.IO server + client for live chat",
+      ],
+      contribution: [
+        "Implemented event creation, dashboard management and participant tracking",
+        "Developed the REST APIs that handle event data",
+        "Designed the responsive UI for a better user experience",
+      ],
+    },
   },
   {
     repo: "Mockmate",
@@ -188,3 +227,14 @@ export const ACHIEVEMENTS = [
   "Participated in Hack Horizon 2.0 Hackathon",
 ];
 export const INTERESTS = ["Backend Engineering", "Full-Stack Development", "Cloud Computing", "Software Architecture"];
+
+/** Flagship work project — no public repo, so it is described here instead of linked. */
+export const FLAGSHIP = {
+  name: "iSkoolMate",
+  type: "ERP-based school management system",
+  org: "Techcoder Software (OPC) Pvt. Ltd.",
+  role: "Full Stack Engineer",
+  status: "IN DEVELOPMENT · HEADING TO PRODUCTION",
+  summary:
+    "An ERP-based system for schools, built as a live project at Techcoder Software. It is currently in development and is soon to go live in production.",
+};
