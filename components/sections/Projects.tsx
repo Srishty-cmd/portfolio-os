@@ -256,34 +256,10 @@ function ProjectCard({ c }: { c: CardData }) {
   );
 }
 
-function Feed({ others }: { others: GhRepo[] }) {
+function Feed() {
   const { data, loading, fresh } = useGithub();
   return (
     <div data-r className="panel mt-10 p-5">
-      {others.length > 0 && (
-        <div className="mb-4 border-b border-line pb-4">
-          <div className="mb-3 font-mono text-xs text-dim">
-            {"// "}GITHUB_WALL · MORE_REPOSITORIES ({others.length})
-          </div>
-          <div className="flex flex-wrap gap-2">
-            {others.map((r) => (
-              <a
-                key={r.name}
-                href={r.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label={`${r.name} on GitHub`}
-                onMouseEnter={() => sfx.blip()}
-                onClick={() => sfx.beep()}
-                className="border border-line bg-panel/60 px-3 py-1.5 font-mono text-xs text-ice transition hover:border-lime hover:bg-lime/10 hover:text-lime"
-              >
-                {r.name} <span className="text-dim">↗</span>
-              </a>
-            ))}
-          </div>
-        </div>
-      )}
-
       <div className="mb-3 flex flex-wrap items-center justify-between gap-2 border-b border-line pb-3 font-mono text-xs">
         <span className="flex items-center gap-2 text-lime">
           <span className="h-1.5 w-1.5 animate-ping rounded-full bg-lime" />
@@ -291,11 +267,15 @@ function Feed({ others }: { others: GhRepo[] }) {
         </span>
         <span className="text-dim">
           polls every 60s · last sync{" "}
-          {data ? new Date(data.fetchedAt).toLocaleTimeString("en-GB") : "--:--:--"}
+          {data
+            ? new Date(data.fetchedAt).toLocaleTimeString("en-GB")
+            : "--:--:--"}
         </span>
       </div>
       {loading && !data ? (
-        <p className="cursor font-mono text-sm text-dim">connecting to github</p>
+        <p className="cursor font-mono text-sm text-dim">
+          connecting to github
+        </p>
       ) : (
         <ul
           tabIndex={0}
@@ -308,7 +288,17 @@ function Feed({ others }: { others: GhRepo[] }) {
               className={`flex flex-wrap items-center gap-x-4 gap-y-1 py-2.5 ${fresh.includes(e.id) ? "bg-lime/10" : ""}`}
             >
               <span className="w-14 text-violet">{e.kind}</span>
-              <span className="text-lime">{e.repo}</span>
+              <a
+                href={`${PROFILE.github}/${e.repo}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`${e.repo} on GitHub`}
+                onMouseEnter={() => sfx.blip()}
+                onClick={() => sfx.beep()}
+                className="text-lime underline-offset-4 transition hover:underline"
+              >
+                {e.repo}
+              </a>
               <span className="min-w-0 flex-1 truncate text-dim">{e.text}</span>
               <span className="text-dim">{timeAgo(e.at)}</span>
             </li>
@@ -370,11 +360,6 @@ export default function Projects() {
       note: "Company project · no public repository",
     },
   ];
-  const featuredNames = new Set([
-    ...FEATURED.map((f) => f.repo),
-    IN_PROGRESS.repo,
-  ]);
-  const others = data?.repos.filter((r) => !featuredNames.has(r.name)) ?? [];
 
   return (
     <section id="projects" className="border-t border-line py-24">
@@ -386,7 +371,7 @@ export default function Projects() {
           ))}
         </div>
 
-        <Feed others={others} />
+        <Feed />
       </Reveal>
     </section>
   );
