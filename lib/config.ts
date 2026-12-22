@@ -293,8 +293,9 @@ export const IN_PROGRESS = {
       "Listings, prescription matching, simulated checkout and the Digital Eyewear Passport",
     ],
     contribution: [
-      "Sole developer: owning a 21-day, nine-phase build from idea to shipped code",
-      "Planned the whole product in docs first, then built the Phase 1 foundation myself",
+      "Implemented role-based accounts, login and sessions with protected routes",
+      "Developed the secured Express API and the customer and admin apps",
+      "Designed the monorepo structure and wrote the planning docs",
     ],
     source:
       "Source: repository README and docs. Marketplace and AI features are planned, not built yet.",
