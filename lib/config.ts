@@ -38,20 +38,49 @@ export const SKILLS: { group: string; tag: string; items: string[] }[] = [
   {
     group: "FRONTEND & MOBILE",
     tag: "UI",
-    items: ["HTML5", "CSS3", "React.js", "Next.js", "Tailwind CSS", "Responsive Web Design", "React Native", "Flutter"],
+    items: [
+      "HTML5",
+      "CSS3",
+      "React.js",
+      "Next.js",
+      "Tailwind CSS",
+      "Responsive Web Design",
+      "React Native",
+      "Flutter",
+    ],
   },
   {
     group: "BACKEND",
     tag: "API",
-    items: ["Node.js", "Express.js", "REST APIs", "Apache Kafka", "Systems Design"],
+    items: [
+      "Node.js",
+      "Express.js",
+      "REST APIs",
+      "Apache Kafka",
+      "Systems Design",
+    ],
   },
   { group: "DATABASES", tag: "DB", items: ["MongoDB", "MySQL", "Redis"] },
   {
     group: "TOOLS",
     tag: "OPS",
-    items: ["Git", "GitHub", "VS Code", "Command Prompt", "Postman", "Thunder Client", "Jira", "Figma", "Canva"],
+    items: [
+      "Git",
+      "GitHub",
+      "VS Code",
+      "Command Prompt",
+      "Postman",
+      "Thunder Client",
+      "Jira",
+      "Figma",
+      "Canva",
+    ],
   },
-  { group: "CLOUD & DEVOPS", tag: "CLOUD", items: ["AWS", "DevOps", "Docker", "Kubernetes"] },
+  {
+    group: "CLOUD & DEVOPS",
+    tag: "CLOUD",
+    items: ["AWS", "DevOps", "Docker", "Kubernetes"],
+  },
 ];
 
 /** Curated cards. Live stats (language, stars, last push) merge in from the GitHub API by repo name. */
@@ -248,33 +277,24 @@ export const IN_PROGRESS = {
   line: "Foundation built · marketplace features next",
   caseStudy: {
     tagline:
-      "AI-powered circular eyewear marketplace for India: buy, sell, exchange and donate pre-owned spectacles, sunglasses and frames. Academic project using synthetic prescriptions and simulated payments.",
+      "Circular eyewear marketplace for India: buy, sell, exchange and donate pre-owned spectacles. Academic project with synthetic prescriptions and simulated payments.",
     features: [
-      "Accounts: register, log in, log out, refresh and session handling through Supabase Auth",
-      "Three access levels (guest, customer, admin) with role-based authorization on protected routes",
-      "Admin accounts can only be created through a provisioning script, which writes to an audit log",
-      "Customer app and admin panel shells with protected routes",
-      "Secure API baseline: rate limiting, CORS allow-list, request validation, central error handling, health and readiness checks",
-      "Database migrations with deny-all row-level security, plus upload validation and storage policies",
+      "Accounts with login, sessions and three roles: guest, customer and admin",
+      "Admin accounts created only through a provisioning script, with an audit log",
+      "Customer app and admin panel with protected routes",
+      "Secured API: rate limiting, CORS allow-list, validation and health checks",
     ],
     architecture: [
-      "npm-workspaces monorepo: backend, customer app, admin app, end-to-end tests and docs",
-      "Backend: Express 5, TypeScript, Prisma 7 and Zod validation",
-      "Supabase for Postgres, Auth and file storage",
-      "Customer app: Next.js 16 and Tailwind 4. Admin app: React 19, Vite and React Router",
-      "Tests: Vitest for unit and integration, Playwright for browser flows",
+      "npm-workspaces monorepo: backend, customer app, admin app and tests",
+      "Express 5, TypeScript, Prisma and Zod, with Supabase for Postgres, Auth and storage",
+      "Next.js 16 customer app and a React + Vite admin panel",
     ],
     next: [
-      "Listings with images, browse and search",
-      "Prescription upload with AI-assisted reading and a manual fallback",
-      "Explainable prescription matching",
-      "Simulated checkout and a Digital Eyewear Passport for each pair",
-      "Exchange and donation flows, and an AI listing assistant",
+      "Listings, prescription matching, simulated checkout and the Digital Eyewear Passport",
     ],
     contribution: [
       "Solo developer on a 21-day, nine-phase roadmap",
-      "Wrote the planning docs: scope, features, architecture, database, design system and roadmap",
-      "Built the Phase 1 foundation described above",
+      "Wrote the planning docs and built the Phase 1 foundation",
     ],
     source:
       "Source: repository README and docs. Marketplace and AI features are planned, not built yet.",
