@@ -68,7 +68,7 @@ export default function Navbar() {
             </span>
           </button>
 
-          <nav className="hidden items-center lg:flex" aria-label="Primary">
+          <nav className="hidden items-center xl:flex" aria-label="Primary">
             {NAV.map((n) => (
               <button
                 key={n.id}
@@ -120,7 +120,7 @@ export default function Navbar() {
               [GITHUB ↗]
             </a>
             <button
-              className="h-8 w-8 border border-line font-mono text-lime lg:hidden"
+              className="h-8 w-8 border border-line font-mono text-lime xl:hidden"
               onClick={() => setOpen((v) => !v)}
               aria-label="Toggle menu"
               aria-expanded={open}
@@ -136,7 +136,7 @@ export default function Navbar() {
               initial={{ height: 0, opacity: 0 }}
               animate={{ height: "auto", opacity: 1 }}
               exit={{ height: 0, opacity: 0 }}
-              className="overflow-hidden border-t border-line lg:hidden"
+              className="overflow-hidden border-t border-line xl:hidden"
             >
               <div className="flex flex-col p-3">
                 {NAV.map((n) => (

@@ -70,17 +70,17 @@ function Robot() {
         {/* eyes */}
         <mesh ref={eyeL} position={[-0.45, 0.68, 1.04]}>
           <boxGeometry args={[0.4, 0.34, 0.05]} />
-          <meshStandardMaterial color={LIME} emissive={LIME} emissiveIntensity={2.5} />
+          <meshStandardMaterial color={LIME} emissive={LIME} emissiveIntensity={1} toneMapped={false} />
         </mesh>
         <mesh ref={eyeR} position={[0.45, 0.68, 1.04]}>
           <boxGeometry args={[0.4, 0.34, 0.05]} />
-          <meshStandardMaterial color={LIME} emissive={LIME} emissiveIntensity={2.5} />
+          <meshStandardMaterial color={LIME} emissive={LIME} emissiveIntensity={1} toneMapped={false} />
         </mesh>
         {/* ear panels */}
         {[-1.2, 1.2].map((x) => (
           <mesh key={x} position={[x, 0.6, 0]}>
             <cylinderGeometry args={[0.32, 0.32, 0.3, 24]} />
-            <meshStandardMaterial color={VIOLET} emissive={VIOLET} emissiveIntensity={0.9} metalness={0.8} roughness={0.3} />
+            <meshStandardMaterial color={VIOLET} emissive={VIOLET} emissiveIntensity={1} toneMapped={false} metalness={0.8} roughness={0.3} />
           </mesh>
         ))}
         {/* antenna */}
@@ -90,7 +90,7 @@ function Robot() {
         </mesh>
         <mesh ref={bulb} position={[0, 2.05, 0]}>
           <sphereGeometry args={[0.13, 16, 16]} />
-          <meshStandardMaterial color={CORAL} emissive={CORAL} emissiveIntensity={3} />
+          <meshStandardMaterial color={CORAL} emissive={CORAL} emissiveIntensity={1} toneMapped={false} />
         </mesh>
         {/* neck + body */}
         <mesh position={[0, -0.4, 0]}>
@@ -103,12 +103,12 @@ function Robot() {
         {/* chest core */}
         <mesh position={[0, -1.2, 0.62]}>
           <circleGeometry args={[0.22, 24]} />
-          <meshStandardMaterial color={LIME} emissive={LIME} emissiveIntensity={2} />
+          <meshStandardMaterial color={LIME} emissive={LIME} emissiveIntensity={1} toneMapped={false} />
         </mesh>
         {/* orbit ring */}
         <mesh ref={ring} position={[0, 0.2, 0]} rotation={[Math.PI / 2.4, 0, 0]}>
           <torusGeometry args={[2.1, 0.015, 8, 120]} />
-          <meshStandardMaterial color={VIOLET} emissive={VIOLET} emissiveIntensity={2} />
+          <meshStandardMaterial color={VIOLET} emissive={VIOLET} emissiveIntensity={1} toneMapped={false} />
         </mesh>
       </group>
     </Float>
