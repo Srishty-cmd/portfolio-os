@@ -1,0 +1,55 @@
+"use client";
+
+import Reveal, { SectionTitle } from "../Reveal";
+import { SKILLS } from "@/lib/config";
+import { sfx } from "@/lib/sound";
+
+const COLORS = ["text-lime", "text-violet", "text-coral", "text-lime", "text-violet"];
+
+export default function Skills() {
+  return (
+    <section id="skills" className="border-t border-line bg-panel/30 py-24">
+      <Reveal className="mx-auto max-w-7xl px-4 sm:px-6">
+        <SectionTitle idx="02" tag="MODULES" title="LOADED SKILLS" />
+        <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+          {SKILLS.map((g, i) => (
+            <div key={g.group} data-r className="panel panel-hover p-5">
+              <div className="mb-4 flex items-center justify-between font-mono text-xs">
+                <span className={`font-bold tracking-widest ${COLORS[i]}`}>
+                  {String(i + 1).padStart(2, "0")} {"// "}{g.group}
+                </span>
+                <span className="text-dim">[{g.tag}]</span>
+              </div>
+              <div className="flex flex-wrap gap-2">
+                {g.items.map((s) => (
+                  <span
+                    key={s}
+                    onMouseEnter={() => sfx.blip()}
+                    className="cursor-default border border-line bg-void/60 px-3 py-1.5 font-mono text-xs text-ice transition hover:-translate-y-0.5 hover:border-lime hover:text-lime"
+                  >
+                    {s}
+                  </span>
+                ))}
+              </div>
+            </div>
+          ))}
+        </div>
+      </Reveal>
+
+      {/* ticker */}
+      <div className="mt-16 overflow-hidden border-y border-line bg-void py-2.5 font-mono text-xs text-lime" aria-hidden>
+        <div className="marquee flex w-max gap-10 whitespace-nowrap">
+          {[0, 1].map((n) => (
+            <div key={n} className="flex gap-10">
+              {["REACT", "NODE.JS", "EXPRESS", "MONGODB", "NEXT.JS", "TYPESCRIPT", "TAILWIND", "C++", "DSA", "GIT"].map((t) => (
+                <span key={`${n}-${t}`}>
+                  {t} <span className="text-violet">{"///"}</span>
+                </span>
+              ))}
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}

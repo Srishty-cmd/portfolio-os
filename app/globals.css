@@ -1,26 +1,180 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
+/* ── SRISHTY.OS — "Neon Circuit" theme ───────────────────────────
+   void   #04060A  base
+   panel  #0A0F18  surfaces
+   lime   #B6FF3B  primary signal (live / active / CTA)
+   violet #8B5CFF  secondary (3D glow, depth)
+   coral  #FF4D6D  alerts / errors
+   ice    #E8F0FF  text
+   dim    #7C8BA3  muted text
+-----------------------------------------------------------------*/
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-void: #04060a;
+  --color-panel: #0a0f18;
+  --color-panel2: #0e1522;
+  --color-lime: #b6ff3b;
+  --color-violet: #8b5cff;
+  --color-coral: #ff4d6d;
+  --color-ice: #e8f0ff;
+  --color-dim: #7c8ba3;
+  --color-line: rgba(182, 255, 59, 0.16);
+  --font-sans: var(--font-grotesk);
+  --font-mono: var(--font-jb);
+  --font-pixel: var(--font-vt);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
+  background: #04060a;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: #04060a;
+  color: #e8f0ff;
+  font-family: var(--font-grotesk), system-ui, sans-serif;
+  overflow-x: hidden;
+}
+
+::selection {
+  background: #b6ff3b;
+  color: #04060a;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #04060a;
+}
+::-webkit-scrollbar-thumb {
+  background: #1b2a12;
+  border: 1px solid rgba(182, 255, 59, 0.3);
+}
+
+/* blueprint grid + vignette */
+.bg-grid {
+  background-image:
+    linear-gradient(to right, rgba(182, 255, 59, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(182, 255, 59, 0.05) 1px, transparent 1px),
+    linear-gradient(to right, rgba(139, 92, 255, 0.07) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(139, 92, 255, 0.07) 1px, transparent 1px);
+  background-size: 24px 24px, 24px 24px, 120px 120px, 120px 120px;
+}
+
+/* CRT scanlines overlay */
+.scanlines {
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.015) 50%,
+    rgba(0, 0, 0, 0.3) 51%
+  );
+  background-size: 100% 4px;
+}
+
+/* panel with four cut corners */
+.panel {
+  position: relative;
+  background: linear-gradient(180deg, rgba(14, 21, 34, 0.85), rgba(10, 15, 24, 0.85));
+  border: 1px solid rgba(182, 255, 59, 0.16);
+  backdrop-filter: blur(6px);
+  clip-path: polygon(
+    12px 0,
+    100% 0,
+    100% calc(100% - 12px),
+    calc(100% - 12px) 100%,
+    0 100%,
+    0 12px
+  );
+}
+.panel::before,
+.panel::after {
+  content: "";
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  pointer-events: none;
+  border: 2px solid #b6ff3b;
+}
+.panel::before {
+  top: 0;
+  left: 0;
+  border-right: 0;
+  border-bottom: 0;
+}
+.panel::after {
+  bottom: 0;
+  right: 0;
+  border-left: 0;
+  border-top: 0;
+}
+.panel-hover {
+  transition: border-color 0.25s, box-shadow 0.25s;
+}
+.panel-hover:hover {
+  border-color: rgba(182, 255, 59, 0.6);
+  box-shadow: 0 0 30px rgba(182, 255, 59, 0.12);
+}
+
+.glow-lime {
+  text-shadow: 0 0 18px rgba(182, 255, 59, 0.55);
+}
+
+/* glitch text */
+.glitch {
+  position: relative;
+  display: inline-block;
+}
+.glitch::before,
+.glitch::after {
+  content: attr(data-text);
+  position: absolute;
+  inset: 0;
+  opacity: 0.8;
+  pointer-events: none;
+}
+.glitch::before {
+  color: #8b5cff;
+  transform: translate(2px, 0);
+  clip-path: inset(0 0 55% 0);
+  animation: glitch-a 3.2s infinite steps(1);
+}
+.glitch::after {
+  color: #ff4d6d;
+  transform: translate(-2px, 0);
+  clip-path: inset(55% 0 0 0);
+  animation: glitch-b 2.7s infinite steps(1);
+}
+@keyframes glitch-a {
+  0%, 90%, 100% { transform: translate(0); opacity: 0; }
+  92% { transform: translate(3px, -1px); opacity: 0.9; }
+  95% { transform: translate(-2px, 1px); opacity: 0.9; }
+}
+@keyframes glitch-b {
+  0%, 85%, 100% { transform: translate(0); opacity: 0; }
+  87% { transform: translate(-3px, 1px); opacity: 0.9; }
+  93% { transform: translate(2px, -1px); opacity: 0.9; }
+}
+
+.cursor::after {
+  content: "▌";
+  margin-left: 2px;
+  color: #b6ff3b;
+  animation: blink 1s steps(1) infinite;
+}
+@keyframes blink {
+  50% { opacity: 0; }
+}
+
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+.marquee {
+  animation: marquee 32s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .glitch::before, .glitch::after, .marquee { animation: none; }
 }
