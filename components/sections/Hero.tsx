@@ -6,7 +6,6 @@ import { PROFILE } from "@/lib/config";
 import { initAudio, sfx } from "@/lib/sound";
 import { getPlain, hasWebGL, subscribePlain } from "@/lib/prefs";
 import StaticRobot from "../StaticRobot";
-import { useGithub } from "../GithubProvider";
 import { INTRO_LINES, getIntro, startIntro, stopIntro, subscribeIntro } from "@/lib/intro";
 
 const RobotScene = dynamic(() => import("../three/RobotScene"), {
@@ -49,18 +48,10 @@ function useTyped(list: string[]) {
 
 export default function Hero({ ready }: { ready: boolean }) {
   const role = useTyped(ROLES);
-  const { data } = useGithub();
   const reduced = useSyncExternalStore(reducedStore.sub, reducedStore.get, () => false);
   const plain = useSyncExternalStore(subscribePlain, getPlain, () => false);
   const webgl = useSyncExternalStore(() => () => {}, hasWebGL, () => true);
   const intro = useSyncExternalStore(subscribeIntro, getIntro, getIntro);
-
-  const stats = [
-    { k: "PUBLIC_REPOS", v: data?.user?.repos ?? "--", c: "text-lime" },
-    { k: "LANGUAGES", v: data?.ok ? new Set(data.repos.map((r) => r.language).filter(Boolean)).size : "--", c: "text-violet" },
-    { k: "STACK", v: "MERN", c: "text-ice" },
-    { k: "GRAD_YEAR", v: "2027", c: "text-coral" },
-  ];
 
   return (
     <section id="home" className="relative flex min-h-[calc(100vh-3.5rem)] items-center overflow-hidden pb-16 pt-24">
@@ -126,15 +117,6 @@ export default function Hero({ ready }: { ready: boolean }) {
             >
               [ LINKEDIN ↗ ]
             </a>
-          </div>
-
-          <div className="mt-10 grid grid-cols-2 gap-3 sm:grid-cols-4">
-            {stats.map((s) => (
-              <div key={s.k} className="border border-line bg-panel/70 p-3">
-                <div className={`font-mono text-2xl font-bold ${s.c}`}>{s.v}</div>
-                <div className="mt-0.5 font-mono text-[9px] tracking-wider text-dim">{s.k}</div>
-              </div>
-            ))}
           </div>
         </div>
 
