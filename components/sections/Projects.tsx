@@ -276,7 +276,7 @@ function Card({ f, repo, loading, idx }: { f: (typeof FEATURED)[number]; repo?: 
   );
 }
 
-function Feed() {
+function Feed({ others }: { others: GhRepo[] }) {
   const { data, loading, fresh } = useGithub();
   return (
     <div data-r className="panel mt-10 p-5">
@@ -309,13 +309,32 @@ function Feed() {
             </li>}
         </ul>
       )}
+      {others.length > 0 && (
+        <div className="mt-4 border-t border-line pt-4">
+          <div className="mb-3 font-mono text-xs text-dim">{"// "}GITHUB_WALL · MORE_REPOSITORIES ({others.length})</div>
+          <div className="flex flex-wrap gap-2">
+            {others.map((r) => (
+              <a
+                key={r.name}
+                href={r.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                onMouseEnter={() => sfx.blip()}
+                className="border border-line bg-panel/60 px-3 py-1.5 font-mono text-xs text-ice transition hover:border-lime hover:text-lime"
+              >
+                {r.name} <span className="text-dim">· {r.language ?? "—"}</span>
+              </a>
+            ))}
+          </div>
+        </div>
+      )}
     </div>
   );
 }
 
 export default function Projects() {
   const { data, loading } = useGithub();
-  const featuredNames = new Set(FEATURED.map((f) => f.repo));
+  const featuredNames = new Set([...FEATURED.map((f) => f.repo), IN_PROGRESS.repo]);
   const others = data?.repos.filter((r) => !featuredNames.has(r.name)) ?? [];
 
   return (
@@ -351,27 +370,7 @@ export default function Projects() {
           />
         </div>
 
-        <Feed />
-
-        {others.length > 0 && (
-          <div data-r className="mt-8">
-            <div className="mb-3 font-mono text-xs text-dim">{"// "}GITHUB_WALL · MORE_REPOSITORIES ({others.length})</div>
-            <div className="flex flex-wrap gap-2">
-              {others.map((r) => (
-                <a
-                  key={r.name}
-                  href={r.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  onMouseEnter={() => sfx.blip()}
-                  className="border border-line bg-panel/60 px-3 py-1.5 font-mono text-xs text-ice transition hover:border-lime hover:text-lime"
-                >
-                  {r.name} <span className="text-dim">· {r.language ?? "—"}</span>
-                </a>
-              ))}
-            </div>
-          </div>
-        )}
+        <Feed others={others} />
       </Reveal>
     </section>
   );

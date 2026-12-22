@@ -59,23 +59,28 @@ export async function GET() {
       active: Date.now() - new Date(r.pushed_at).getTime() < 7 * 86_400_000,
     }));
 
-  // Public events can be empty; fall back to "last push per repo" so the feed is never blank.
-  const feed =
-    events && events.length
-      ? events.slice(0, 8).map((e) => ({
-          id: e.id,
-          kind: e.type.replace("Event", "").toUpperCase(),
-          repo: e.repo.name.split("/")[1] ?? e.repo.name,
-          text: e.payload.commits?.[0]?.message ?? e.payload.ref_type ?? "activity",
-          at: e.created_at,
-        }))
-      : cleanRepos.slice(0, 8).map((r) => ({
-          id: `${r.name}-${r.pushedAt}`,
-          kind: "PUSH",
-          repo: r.name,
-          text: "latest push to default branch",
-          at: r.pushedAt,
-        }));
+  // Recent public events, topped up with each repo's latest push (for repos with no recent event)
+  // so the feed is never blank or a single line. Newest first.
+  const fromEvents = (events ?? []).slice(0, 8).map((e) => ({
+    id: e.id,
+    kind: e.type.replace("Event", "").toUpperCase(),
+    repo: e.repo.name.split("/")[1] ?? e.repo.name,
+    text:
+      e.payload.commits?.[0]?.message ??
+      (e.type === "PublicEvent" ? "repository made public" : (e.payload.ref_type ?? "activity")),
+    at: e.created_at,
+  }));
+  const covered = new Set(fromEvents.map((f) => f.repo));
+  const fromPushes = cleanRepos
+    .filter((r) => !covered.has(r.name))
+    .map((r) => ({
+      id: `${r.name}-${r.pushedAt}`,
+      kind: "PUSH",
+      repo: r.name,
+      text: "latest push to default branch",
+      at: r.pushedAt,
+    }));
+  const feed = [...fromEvents, ...fromPushes].sort((x, y) => +new Date(y.at) - +new Date(x.at)).slice(0, 8);
 
   return NextResponse.json({
     ok: Boolean(repos),
