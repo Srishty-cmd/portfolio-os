@@ -4,7 +4,24 @@ import Reveal, { SectionTitle } from "../Reveal";
 import { SKILLS } from "@/lib/config";
 import { sfx } from "@/lib/sound";
 
-const COLORS = ["text-lime", "text-violet", "text-coral", "text-lime", "text-violet"];
+/** Every skill from SKILLS, uppercase, no repeats (case-insensitive). */
+const TICKER = (() => {
+  const seen = new Set<string>();
+  return SKILLS.flatMap((g) => g.items).flatMap((i) => {
+    const t = i.toUpperCase();
+    if (seen.has(t)) return [];
+    seen.add(t);
+    return [t];
+  });
+})();
+
+const COLORS = [
+  "text-lime",
+  "text-violet",
+  "text-coral",
+  "text-lime",
+  "text-violet",
+];
 
 export default function Skills() {
   return (
@@ -15,8 +32,11 @@ export default function Skills() {
           {SKILLS.map((g, i) => (
             <div key={g.group} data-r className="panel panel-hover p-5">
               <div className="mb-4 flex items-center justify-between font-mono text-xs">
-                <span className={`font-bold tracking-widest ${COLORS[i % COLORS.length]}`}>
-                  {String(i + 1).padStart(2, "0")} {"// "}{g.group}
+                <span
+                  className={`font-bold tracking-widest ${COLORS[i % COLORS.length]}`}
+                >
+                  {String(i + 1).padStart(2, "0")} {"// "}
+                  {g.group}
                 </span>
                 <span className="text-dim">[{g.tag}]</span>
               </div>
@@ -36,13 +56,19 @@ export default function Skills() {
         </div>
       </Reveal>
 
-      {/* ticker */}
-      <div className="mt-16 overflow-hidden border-y border-line bg-void py-2.5 font-mono text-xs text-lime" aria-hidden>
-        <div className="marquee flex w-max gap-10 whitespace-nowrap">
+      {/* ticker: every skill once, two identical halves so the loop is seamless */}
+      <div
+        className="mt-16 overflow-hidden border-y border-line bg-void py-2.5 font-mono text-xs text-lime"
+        aria-hidden
+      >
+        <div
+          className="marquee flex w-max"
+          style={{ animationDuration: `${TICKER.length * 2.2}s` }}
+        >
           {[0, 1].map((n) => (
-            <div key={n} className="flex gap-10">
-              {["REACT", "NODE.JS", "EXPRESS", "MONGODB", "NEXT.JS", "TYPESCRIPT", "TAILWIND", "C++", "DSA", "GIT"].map((t) => (
-                <span key={`${n}-${t}`}>
+            <div key={n} className="flex shrink-0">
+              {TICKER.map((t) => (
+                <span key={`${n}-${t}`} className="whitespace-nowrap px-5">
                   {t} <span className="text-violet">{"///"}</span>
                 </span>
               ))}

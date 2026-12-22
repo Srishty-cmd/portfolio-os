@@ -293,8 +293,8 @@ export const IN_PROGRESS = {
       "Listings, prescription matching, simulated checkout and the Digital Eyewear Passport",
     ],
     contribution: [
-      "Solo developer on a 21-day, nine-phase roadmap",
-      "Wrote the planning docs and built the Phase 1 foundation",
+      "Sole developer: owning a 21-day, nine-phase build from idea to shipped code",
+      "Planned the whole product in docs first, then built the Phase 1 foundation myself",
     ],
     source:
       "Source: repository README and docs. Marketplace and AI features are planned, not built yet.",
