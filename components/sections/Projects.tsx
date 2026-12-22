@@ -272,10 +272,12 @@ function Feed({ others }: { others: GhRepo[] }) {
                 href={r.url}
                 target="_blank"
                 rel="noopener noreferrer"
+                aria-label={`${r.name} on GitHub`}
                 onMouseEnter={() => sfx.blip()}
-                className="border border-line bg-panel/60 px-3 py-1.5 font-mono text-xs text-ice transition hover:border-lime hover:text-lime"
+                onClick={() => sfx.beep()}
+                className="border border-line bg-panel/60 px-3 py-1.5 font-mono text-xs text-ice transition hover:border-lime hover:bg-lime/10 hover:text-lime"
               >
-                {r.name} <span className="text-dim">· {r.language ?? "—"}</span>
+                {r.name} <span className="text-dim">↗</span>
               </a>
             ))}
           </div>
