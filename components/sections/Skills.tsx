@@ -15,7 +15,7 @@ export default function Skills() {
           {SKILLS.map((g, i) => (
             <div key={g.group} data-r className="panel panel-hover p-5">
               <div className="mb-4 flex items-center justify-between font-mono text-xs">
-                <span className={`font-bold tracking-widest ${COLORS[i]}`}>
+                <span className={`font-bold tracking-widest ${COLORS[i % COLORS.length]}`}>
                   {String(i + 1).padStart(2, "0")} {"// "}{g.group}
                 </span>
                 <span className="text-dim">[{g.tag}]</span>

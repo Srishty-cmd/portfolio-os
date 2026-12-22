@@ -36,22 +36,22 @@ export const SKILLS: { group: string; tag: string; items: string[] }[] = [
     items: ["C", "C++", "Java", "JavaScript", "SQL", "TypeScript"],
   },
   {
-    group: "FRONTEND",
+    group: "FRONTEND & MOBILE",
     tag: "UI",
-    items: ["HTML5", "CSS3", "React.js", "Next.js", "Tailwind CSS"],
+    items: ["HTML5", "CSS3", "React.js", "Next.js", "Tailwind CSS", "Responsive Web Design", "React Native", "Flutter"],
   },
   {
     group: "BACKEND",
     tag: "API",
-    items: ["Node.js", "Express.js", "REST APIs"],
+    items: ["Node.js", "Express.js", "REST APIs", "Apache Kafka", "Systems Design"],
   },
-  { group: "DATABASES", tag: "DB", items: ["MongoDB", "MySQL"] },
+  { group: "DATABASES", tag: "DB", items: ["MongoDB", "MySQL", "Redis"] },
   {
     group: "TOOLS",
     tag: "OPS",
-    items: ["Git", "GitHub", "Postman", "Thunder Client", "VS Code", "Canva"],
+    items: ["Git", "GitHub", "VS Code", "Command Prompt", "Postman", "Thunder Client", "Jira", "Figma", "Canva"],
   },
-  { group: "CLOUD & DEVOPS", tag: "CLOUD", items: ["AWS", "DevOps"] },
+  { group: "CLOUD & DEVOPS", tag: "CLOUD", items: ["AWS", "DevOps", "Docker", "Kubernetes"] },
 ];
 
 /** Curated cards. Live stats (language, stars, last push) merge in from the GitHub API by repo name. */
