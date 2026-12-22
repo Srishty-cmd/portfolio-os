@@ -156,7 +156,7 @@ function ProjectCard({
           {c.image ? (
             <Image
               src={c.image}
-              alt={`${c.name} project preview`}
+              alt={`${c.name} screenshot`}
               fill
               sizes="(min-width:1024px) 33vw, 100vw"
               className="object-cover transition-transform duration-500 ease-out group-hover:scale-105"
@@ -363,7 +363,6 @@ export default function Projects() {
       blurb: IN_PROGRESS.summary,
       stack: IN_PROGRESS.stack,
       line: IN_PROGRESS.line,
-      image: "/projects/frameloop.jpg",
       repo: find(IN_PROGRESS.repo),
       href: `${PROFILE.github}/${IN_PROGRESS.repo}`,
       caseStudy: IN_PROGRESS.caseStudy,
@@ -376,7 +375,6 @@ export default function Projects() {
       statusClass: "text-coral",
       blurb: FLAGSHIP.summary,
       line: FLAGSHIP.line,
-      image: "/projects/iskoolmate.jpg",
       caseStudy: FLAGSHIP.caseStudy,
       note: "Company project · no public repository",
     },
