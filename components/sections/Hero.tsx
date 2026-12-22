@@ -74,49 +74,28 @@ export default function Hero({ ready }: { ready: boolean }) {
           </h1>
           <p className="cursor mt-4 h-8 font-mono text-base text-ice sm:text-lg">{role}</p>
 
-          <div className="mt-8 flex flex-wrap gap-3 font-mono text-xs">
-            <button
-              onClick={() => {
-                initAudio();
-                sfx.beep();
-                document.getElementById("projects")?.scrollIntoView({ behavior: "smooth" });
-              }}
-              onMouseEnter={() => sfx.blip()}
-              className="bg-lime px-6 py-3 font-bold tracking-widest text-void shadow-[0_0_24px_rgba(182,255,59,0.35)] transition hover:shadow-[0_0_36px_rgba(182,255,59,0.6)]"
-            >
-              &gt; VIEW PROJECTS
-            </button>
-            <a
-              href={PROFILE.github}
-              target="_blank"
-              rel="noopener noreferrer"
-              onMouseEnter={() => sfx.blip()}
-              onClick={() => sfx.beep()}
-              className="border border-line px-6 py-3 tracking-widest text-ice transition hover:border-lime hover:text-lime"
-            >
-              [ GITHUB ↗ ]
-            </a>
-            {PROFILE.resume && (
-              <a
-                href={PROFILE.resume}
-                download
+          <div className="mt-8 flex flex-wrap gap-2 font-mono text-xs">
+            {(
+              [
+                ["projects", "> VIEW PROJECTS", "bg-lime font-bold text-void shadow-[0_0_24px_rgba(182,255,59,0.35)] hover:shadow-[0_0_36px_rgba(182,255,59,0.6)]"],
+                ["experience", "[ VIEW EXPERIENCE ]", "border border-line text-ice hover:border-lime hover:text-lime"],
+                ["skills", "[ VIEW SKILLS ]", "border border-line text-ice hover:border-violet hover:text-violet"],
+                ["contact", "[ CONTACT ]", "border border-coral/60 text-coral hover:bg-coral hover:text-void"],
+              ] as const
+            ).map(([id, label, cls]) => (
+              <button
+                key={id}
+                onClick={() => {
+                  initAudio();
+                  sfx.beep();
+                  document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
+                }}
                 onMouseEnter={() => sfx.blip()}
-                onClick={() => sfx.beep()}
-                className="border border-coral/60 px-6 py-3 tracking-widest text-coral transition hover:bg-coral hover:text-void"
+                className={`px-3 py-3 text-[11px] tracking-wider transition ${cls}`}
               >
-                [ RÉSUMÉ ↓ ]
-              </a>
-            )}
-            <a
-              href={PROFILE.linkedin}
-              target="_blank"
-              rel="noopener noreferrer"
-              onMouseEnter={() => sfx.blip()}
-              onClick={() => sfx.beep()}
-              className="border border-line px-6 py-3 tracking-widest text-ice transition hover:border-violet hover:text-violet"
-            >
-              [ LINKEDIN ↗ ]
-            </a>
+                {label}
+              </button>
+            ))}
           </div>
         </div>
 

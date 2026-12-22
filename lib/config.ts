@@ -53,7 +53,7 @@ export const FEATURED: {
   blurb: string;
   stack: string[];
   image?: string;
-  facts?: [string, string][];
+  line?: string;
   caseStudy?: CaseStudy;
 }[] = [
   {
@@ -61,12 +61,9 @@ export const FEATURED: {
     image: "/projects/meetcircle.jpg",
     title: "MeetCircle",
     blurb:
-      "Community event platform for discovering and organizing meetups, sports and local events — event creation, dashboard management, participant tracking and REST APIs.",
-    stack: ["React", "Node.js", "Express", "MongoDB", "Socket.IO", "JWT"],
-    facts: [
-      ["BUILT", "Auth, events, dashboard, group chat, Jitsi video meetings"],
-      ["NEXT", "Deployment with sample data and a demo login"],
-    ],
+      "Event platform to discover and organize meetups, with live group chat and video meetings.",
+    stack: ["React", "Node.js", "MongoDB", "Socket.IO"],
+    line: "Auth · events · dashboard · chat · video",
     caseStudy: {
       tagline: "A platform for discovering and organizing meetups, sports and local events.",
       features: [
@@ -205,15 +202,10 @@ export const INTERESTS = ["Backend Engineering", "Full-Stack Development", "Clou
 export const IN_PROGRESS = {
   name: "Frameloop",
   repo: "FrameLoop",
-  status: "IN PROGRESS · FOUNDATION BUILT",
-  title: "Circular eyewear marketplace",
-  summary:
-    "AI-powered marketplace for India to buy, sell, exchange and donate pre-owned spectacles and sunglasses. Academic project with synthetic prescriptions and simulated payments.",
-  stack: ["Next.js", "Express", "TypeScript", "Prisma", "Supabase", "Tailwind"],
-  facts: [
-    ["BUILT", "Auth, roles, secured API, customer + admin apps, tests"],
-    ["NEXT", "Listings, prescription matching, orders, eyewear passport"],
-  ] as [string, string][],
+  status: "IN PROGRESS",
+  summary: "Circular eyewear marketplace for India: buy, sell, exchange and donate pre-owned spectacles. Academic project.",
+  stack: ["Next.js", "Express", "TypeScript", "Supabase"],
+  line: "Foundation built · marketplace features next",
 };
 
 export const FLAGSHIP = {
@@ -221,12 +213,7 @@ export const FLAGSHIP = {
   type: "ERP-based school management system",
   org: "Techcoder Software (OPC) Pvt. Ltd.",
   role: "Full Stack Engineer",
-  status: "IN DEVELOPMENT · HEADING TO PRODUCTION",
-  summary:
-    "An ERP-based system for schools, built as a live project at Techcoder Software. It is currently in development and is soon to go live in production.",
-  stack: ["ERP", "Full-stack", "Schools"],
-  facts: [
-    ["ROLE", "Full Stack Engineer at Techcoder Software"],
-    ["NEXT", "Go live in production"],
-  ] as [string, string][],
+  status: "IN DEVELOPMENT · WORK PROJECT",
+  summary: "ERP system for schools, built at Techcoder Software and heading to production.",
+  line: "Role: Full Stack Engineer",
 };
