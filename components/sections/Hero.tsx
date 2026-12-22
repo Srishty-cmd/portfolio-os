@@ -186,9 +186,7 @@ export default function Hero({ ready }: { ready: boolean }) {
             (plain || !webgl ? (
               <StaticRobot />
             ) : (
-              <div className="scene-fade h-full w-full">
-                <RobotScene reduced={reduced} />
-              </div>
+              <RobotScene reduced={reduced} />
             ))}
         </div>
       </div>

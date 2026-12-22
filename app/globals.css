@@ -31,48 +31,17 @@ html {
 
 body {
   background-color: #04060a;
+  /* same blueprint grid as the boot screen, fixed behind the whole page */
+  background-image:
+    linear-gradient(to right, rgba(182, 255, 59, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(182, 255, 59, 0.05) 1px, transparent 1px),
+    linear-gradient(to right, rgba(139, 92, 255, 0.07) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(139, 92, 255, 0.07) 1px, transparent 1px);
+  background-size: 24px 24px, 24px 24px, 120px 120px, 120px 120px;
+  background-attachment: fixed;
   color: #e8f0ff;
   font-family: var(--font-grotesk), system-ui, sans-serif;
   overflow-x: hidden;
-  /* hard-coded blueprint sheet: fine grid + crosshair registration marks every 120px */
-  background-image:
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cpath d='M60 54v12M54 60h12' stroke='%23b6ff3b' stroke-opacity='.28' stroke-width='1' fill='none'/%3E%3C/svg%3E"),
-    linear-gradient(to right, rgba(182, 255, 59, 0.035) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(182, 255, 59, 0.035) 1px, transparent 1px);
-  background-size: 120px 120px, 24px 24px, 24px 24px;
-  background-attachment: fixed;
-}
-
-/* fixed layers behind all content: edge shading + glow, and a left-edge ruler */
-body::before {
-  content: "";
-  position: fixed;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-  background:
-    radial-gradient(60rem 36rem at 8% 0%, rgba(182, 255, 59, 0.07), transparent 70%),
-    radial-gradient(50rem 32rem at 100% 100%, rgba(139, 92, 255, 0.09), transparent 70%),
-    radial-gradient(ellipse at center, transparent 55%, rgba(0, 0, 0, 0.55) 100%);
-}
-body::after {
-  content: "";
-  position: fixed;
-  top: 0;
-  bottom: 0;
-  left: 0;
-  width: 10px;
-  z-index: -1;
-  pointer-events: none;
-  background:
-    repeating-linear-gradient(to bottom, rgba(182, 255, 59, 0.4) 0 1px, transparent 1px 120px) left / 10px 100% no-repeat,
-    repeating-linear-gradient(to bottom, rgba(182, 255, 59, 0.2) 0 1px, transparent 1px 24px) left / 5px 100% no-repeat;
-}
-@media (max-width: 767px) {
-  body::after { display: none; }
-}
-@media (prefers-reduced-motion: reduce) {
-  body { background-attachment: scroll; }
 }
 
 ::selection {
@@ -276,9 +245,3 @@ html.plain { scroll-behavior: auto; }
 .feed-scroll::-webkit-scrollbar { width: 6px; }
 .feed-scroll::-webkit-scrollbar-thumb { background: rgba(182, 255, 59, 0.3); }
 .feed-scroll::-webkit-scrollbar-thumb:hover { background: rgba(182, 255, 59, 0.6); }
-
-/* soften the 3D panel's hard rectangular edge so it melts into the page grid */
-.scene-fade {
-  -webkit-mask-image: radial-gradient(ellipse 72% 72% at 50% 50%, #000 55%, transparent 100%);
-  mask-image: radial-gradient(ellipse 72% 72% at 50% 50%, #000 55%, transparent 100%);
-}
