@@ -83,10 +83,6 @@ export default function Hero({ ready }: { ready: boolean }) {
           </h1>
           <p className="cursor mt-4 h-8 font-mono text-base text-ice sm:text-lg">{role}</p>
 
-          <p className="mt-5 max-w-xl text-base leading-relaxed text-dim sm:text-lg">
-            {PROFILE.pitch}
-          </p>
-
           <div className="mt-8 flex flex-wrap gap-3 font-mono text-xs">
             <button
               onClick={() => {

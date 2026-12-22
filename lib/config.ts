@@ -6,8 +6,6 @@ export const PROFILE = {
   edu: "BCA '27",
   tagline: "Developing digital ideas",
   location: "Jamshedpur, Jharkhand, India",
-  /** One-line hero pitch (the long summary below lives in About). */
-  pitch: "I build full-stack web apps with the MERN stack. Right now: iSkoolMate, an ERP system for schools.",
   summary:
     "Hands-on experience with MERN stack development and production-level applications. Focused on building scalable web solutions, understanding system architecture, developing backend workflows, and taking applications from concept to deployment.",
   github: "https://github.com/Srishty-cmd",
