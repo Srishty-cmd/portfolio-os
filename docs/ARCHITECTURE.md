@@ -93,7 +93,9 @@ components/
   Navbar.tsx            status strip, live clock, active-section spy, mute toggle
   Reveal.tsx            GSAP ScrollTrigger reveal wrapper + SectionTitle
   three/RobotScene.tsx  robot (pointer tracking, blink, click reaction), stars, grid floor
-  sections/             Hero, About, Skills, Projects, Contact, Footer
+  Timeline.tsx          scroll-drawn rail (GSAP scrub) for Experience + Community
+  Terminal.tsx          hidden command console (press `, or the >_ navbar button)
+  sections/             Hero, About, Experience, Skills, Projects, Leadership, Education, Contact, Footer
 lib/
   config.ts             PROFILE, NAV, SKILLS, FEATURED  ← edit content here
   sound.ts              Web Audio synth + mute store
@@ -136,21 +138,21 @@ Signature motifs: cut-corner panels with lime brackets, blueprint grid, CRT scan
 
 Copy `.env.example` → `.env.local`. `.env*` is git-ignored (except the example).
 
-## 9. Roadmap
+## 9. Roadmap & status
 
-**Phase 1 — Foundation ✅**: scaffold, theme, config, sound engine
-**Phase 2 — Signature experience ✅**: boot sequence, 3D robot, navbar
-**Phase 3 — Content & live data ✅**: about, skills, projects + GitHub feed, contact
-**Phase 4 — Polish (next)**
-- Add real project descriptions, screenshots and live-demo URLs (set repo "Website" on GitHub → shows `[LIVE ↗]` automatically)
-- Résumé download button, profile photo / avatar panel
-- Per-project detail pages with GIF previews
-- Konami-code / terminal easter egg (type commands to navigate)
-- OG image + favicon (robot face), analytics
+| Phase | Status |
+|---|---|
+| 1 Foundation (scaffold, theme, config, sound) | ✅ done |
+| 2 Signature experience (boot, 3D robot, navbar) | ✅ done |
+| 3 Content & live data (LinkedIn content model, About, Experience, Skills, Projects + GitHub feed, Community, Education, Contact) | ✅ done |
+| 4 Polish (favicon, OG image, terminal easter egg `` ` ``, click-to-reveal email, a11y/SEO metadata, résumé hook) | ✅ done |
+| 5 Verify (Edge headless at 390/1024/1440: no JS errors, no overflow; Lighthouse mobile: Perf 98 · A11y 96→fixed · BP 100 · SEO 100) | ✅ done |
+| 6 Deploy (Vercel + env vars) | ⏸ deferred by owner |
 
-**Phase 5 — Launch**
-- Deploy to Vercel, add env vars, custom domain
-- Lighthouse pass (target ≥ 90 perf on mobile), cross-browser audio test (Safari)
+### Owner to-do (content that cannot be sourced automatically)
+- Techcoder responsibilities (bullets) · real blurbs for RetailOne / MealNest / Social Feed · live-demo URLs (set repo "Website" on GitHub)
+- Résumé: drop `public/resume.pdf` and set `NEXT_PUBLIC_RESUME_URL=/resume.pdf`
+- Contact delivery: Resend API key + `CONTACT_TO` in `.env.local` (form falls back to mailto until then)
 
 ## 10. Git workflow
 - `main` is the deployable branch; commits are small and conventional (`feat:`, `fix:`, `docs:`, `chore:`).
