@@ -317,9 +317,6 @@ export default function BootSequence({ onDone }: { onDone: () => void }) {
             >
               [ CLICK TO INITIALIZE ]
             </button>
-            <p className="font-mono text-[11px] text-dim">
-              🔊 sound on · you can mute anytime from the navbar
-            </p>
           </>
         )}
       </div>
