@@ -30,11 +30,27 @@ export const NAV = [
 ] as const;
 
 export const SKILLS: { group: string; tag: string; items: string[] }[] = [
-  { group: "LANGUAGES", tag: "LANG", items: ["C", "C++", "Java", "JavaScript", "SQL", "TypeScript"] },
-  { group: "FRONTEND", tag: "UI", items: ["HTML5", "CSS3", "React.js", "Next.js", "Tailwind CSS"] },
-  { group: "BACKEND", tag: "API", items: ["Node.js", "Express.js", "REST APIs"] },
+  {
+    group: "LANGUAGES",
+    tag: "LANG",
+    items: ["C", "C++", "Java", "JavaScript", "SQL", "TypeScript"],
+  },
+  {
+    group: "FRONTEND",
+    tag: "UI",
+    items: ["HTML5", "CSS3", "React.js", "Next.js", "Tailwind CSS"],
+  },
+  {
+    group: "BACKEND",
+    tag: "API",
+    items: ["Node.js", "Express.js", "REST APIs"],
+  },
   { group: "DATABASES", tag: "DB", items: ["MongoDB", "MySQL"] },
-  { group: "TOOLS", tag: "OPS", items: ["Git", "GitHub", "Postman", "Thunder Client", "VS Code", "Canva"] },
+  {
+    group: "TOOLS",
+    tag: "OPS",
+    items: ["Git", "GitHub", "Postman", "Thunder Client", "VS Code", "Canva"],
+  },
   { group: "CLOUD & DEVOPS", tag: "CLOUD", items: ["AWS", "DevOps"] },
 ];
 
@@ -44,6 +60,10 @@ export type CaseStudy = {
   features: string[];
   architecture: string[];
   contribution: string[];
+  /** Planned work, shown separately so nothing planned reads as built. */
+  next?: string[];
+  /** Footer line; defaults to the repository-based wording. */
+  source?: string;
 };
 
 /** Featured = the code projects shown as cards. Everything else lives in the GitHub wall. Optional `image`: put a screenshot in public/projects/ and set e.g. "/projects/meetcircle.png". */
@@ -65,7 +85,8 @@ export const FEATURED: {
     stack: ["React", "Node.js", "MongoDB", "Socket.IO"],
     line: "Auth · events · dashboard · chat · video",
     caseStudy: {
-      tagline: "A platform for discovering and organizing meetups, sports and local events.",
+      tagline:
+        "A platform for discovering and organizing meetups, sports and local events.",
       features: [
         "User accounts with JWT authentication and hashed passwords",
         "Event creation, event list and event detail pages",
@@ -178,9 +199,21 @@ export const LEADERSHIP: Role[] = [
 ];
 
 export const EDUCATION: { school: string; degree: string; period: string }[] = [
-  { school: "Netaji Subhas University", degree: "Bachelor of Computer Applications (BCA)", period: "Jul 2024 – Jun 2027" },
-  { school: "The Graduate School College for Women, Jamshedpur", degree: "Intermediate — Commerce", period: "Mar 2024" },
-  { school: "Govind Vidyalaya Tamulia", degree: "Matriculation", period: "Mar 2022" },
+  {
+    school: "Netaji Subhas University",
+    degree: "Bachelor of Computer Applications (BCA)",
+    period: "Jul 2024 – Jun 2027",
+  },
+  {
+    school: "The Graduate School College for Women, Jamshedpur",
+    degree: "Intermediate — Commerce",
+    period: "Mar 2024",
+  },
+  {
+    school: "Govind Vidyalaya Tamulia",
+    degree: "Matriculation",
+    period: "Mar 2022",
+  },
 ];
 
 export const LANGUAGES = [
@@ -189,23 +222,63 @@ export const LANGUAGES = [
 ];
 
 /** Certifications: none listed on LinkedIn → section intentionally omitted until added. */
-export const CERTIFICATIONS: { name: string; issuer: string; year: string }[] = [];
+export const CERTIFICATIONS: { name: string; issuer: string; year: string }[] =
+  [];
 
 /** From résumé (Srishty_Resume.pdf) */
 export const ACHIEVEMENTS = [
   "Runners-up at college internal SIH Hackathon",
   "Participated in Hack Horizon 2.0 Hackathon",
 ];
-export const INTERESTS = ["Backend Engineering", "Full-Stack Development", "Cloud Computing", "Software Architecture"];
+export const INTERESTS = [
+  "Backend Engineering",
+  "Full-Stack Development",
+  "Cloud Computing",
+  "Software Architecture",
+];
 
 /** Flagship work project — no public repo, so it is described here instead of linked. */
 export const IN_PROGRESS = {
   name: "Frameloop",
   repo: "FrameLoop",
   status: "IN PROGRESS",
-  summary: "Circular eyewear marketplace for India: buy, sell, exchange and donate pre-owned spectacles. Academic project.",
+  summary:
+    "Circular eyewear marketplace for India: buy, sell, exchange and donate pre-owned spectacles. Academic project.",
   stack: ["Next.js", "Express", "TypeScript", "Supabase"],
   line: "Foundation built · marketplace features next",
+  caseStudy: {
+    tagline:
+      "AI-powered circular eyewear marketplace for India: buy, sell, exchange and donate pre-owned spectacles, sunglasses and frames. Academic project using synthetic prescriptions and simulated payments.",
+    features: [
+      "Accounts: register, log in, log out, refresh and session handling through Supabase Auth",
+      "Three access levels (guest, customer, admin) with role-based authorization on protected routes",
+      "Admin accounts can only be created through a provisioning script, which writes to an audit log",
+      "Customer app and admin panel shells with protected routes",
+      "Secure API baseline: rate limiting, CORS allow-list, request validation, central error handling, health and readiness checks",
+      "Database migrations with deny-all row-level security, plus upload validation and storage policies",
+    ],
+    architecture: [
+      "npm-workspaces monorepo: backend, customer app, admin app, end-to-end tests and docs",
+      "Backend: Express 5, TypeScript, Prisma 7 and Zod validation",
+      "Supabase for Postgres, Auth and file storage",
+      "Customer app: Next.js 16 and Tailwind 4. Admin app: React 19, Vite and React Router",
+      "Tests: Vitest for unit and integration, Playwright for browser flows",
+    ],
+    next: [
+      "Listings with images, browse and search",
+      "Prescription upload with AI-assisted reading and a manual fallback",
+      "Explainable prescription matching",
+      "Simulated checkout and a Digital Eyewear Passport for each pair",
+      "Exchange and donation flows, and an AI listing assistant",
+    ],
+    contribution: [
+      "Solo developer on a 21-day, nine-phase roadmap",
+      "Wrote the planning docs: scope, features, architecture, database, design system and roadmap",
+      "Built the Phase 1 foundation described above",
+    ],
+    source:
+      "Source: repository README and docs. Marketplace and AI features are planned, not built yet.",
+  } satisfies CaseStudy,
 };
 
 export const FLAGSHIP = {
@@ -214,6 +287,20 @@ export const FLAGSHIP = {
   org: "Techcoder Software (OPC) Pvt. Ltd.",
   role: "Full Stack Engineer",
   status: "IN DEVELOPMENT · WORK PROJECT",
-  summary: "ERP system for schools, built at Techcoder Software and heading to production.",
+  summary:
+    "ERP system for schools, built at Techcoder Software and heading to production.",
   line: "Role: Full Stack Engineer",
+  caseStudy: {
+    tagline: "ERP-based school management system built at Techcoder Software.",
+    features: [
+      "An ERP-based system for schools",
+      "In development and heading to production",
+    ],
+    architecture: [],
+    contribution: [
+      "Full Stack Engineer on the project, September 2026 to present",
+    ],
+    source:
+      "Company project with no public repository, so technical details are not listed here.",
+  } satisfies CaseStudy,
 };

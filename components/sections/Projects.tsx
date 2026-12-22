@@ -37,19 +37,20 @@ function CaseFile({
     window.addEventListener("keydown", k);
     return () => window.removeEventListener("keydown", k);
   }, [onClose]);
-  const block = (label: string, items: string[], color: string) => (
-    <div>
-      <div className={`mb-2 font-mono text-xs ${color}`}>[ {label} ]</div>
-      <ul className="space-y-1.5 text-sm leading-relaxed text-dim">
-        {items.map((i) => (
-          <li key={i} className="flex gap-2">
-            <span className="text-lime">▸</span>
-            <span>{i}</span>
-          </li>
-        ))}
-      </ul>
-    </div>
-  );
+  const block = (label: string, items: string[] | undefined, color: string) =>
+    items && items.length > 0 ? (
+      <div>
+        <div className={`mb-2 font-mono text-xs ${color}`}>[ {label} ]</div>
+        <ul className="space-y-1.5 text-sm leading-relaxed text-dim">
+          {items.map((i) => (
+            <li key={i} className="flex gap-2">
+              <span className="text-lime">▸</span>
+              <span>{i}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+    ) : null;
   return createPortal(
     <motion.div
       initial={{ opacity: 0 }}
@@ -86,11 +87,12 @@ function CaseFile({
         <div className="space-y-6">
           {block("WHAT_IT_DOES", cs.features, "text-lime")}
           {block("HOW_IT_IS_BUILT", cs.architecture, "text-violet")}
+          {block("WHAT_IS_NEXT", cs.next, "text-ice")}
           {block("MY_CONTRIBUTION", cs.contribution, "text-coral")}
         </div>
         <p className="mt-6 border-t border-line pt-3 font-mono text-[11px] text-dim">
-          Source: repository code and résumé. Features listed are those present
-          in the codebase.
+          {cs.source ??
+            "Source: repository code and résumé. Features listed are those present in the codebase."}
         </p>
       </motion.div>
     </motion.div>,
@@ -258,6 +260,28 @@ function Feed({ others }: { others: GhRepo[] }) {
   const { data, loading, fresh } = useGithub();
   return (
     <div data-r className="panel mt-10 p-5">
+      {others.length > 0 && (
+        <div className="mb-4 border-b border-line pb-4">
+          <div className="mb-3 font-mono text-xs text-dim">
+            {"// "}GITHUB_WALL · MORE_REPOSITORIES ({others.length})
+          </div>
+          <div className="flex flex-wrap gap-2">
+            {others.map((r) => (
+              <a
+                key={r.name}
+                href={r.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                onMouseEnter={() => sfx.blip()}
+                className="border border-line bg-panel/60 px-3 py-1.5 font-mono text-xs text-ice transition hover:border-lime hover:text-lime"
+              >
+                {r.name} <span className="text-dim">· {r.language ?? "—"}</span>
+              </a>
+            ))}
+          </div>
+        </div>
+      )}
+
       <div className="mb-3 flex flex-wrap items-center justify-between gap-2 border-b border-line pb-3 font-mono text-xs">
         <span className="flex items-center gap-2 text-lime">
           <span className="h-1.5 w-1.5 animate-ping rounded-full bg-lime" />
@@ -265,17 +289,17 @@ function Feed({ others }: { others: GhRepo[] }) {
         </span>
         <span className="text-dim">
           polls every 60s · last sync{" "}
-          {data
-            ? new Date(data.fetchedAt).toLocaleTimeString("en-GB")
-            : "--:--:--"}
+          {data ? new Date(data.fetchedAt).toLocaleTimeString("en-GB") : "--:--:--"}
         </span>
       </div>
       {loading && !data ? (
-        <p className="cursor font-mono text-sm text-dim">
-          connecting to github
-        </p>
+        <p className="cursor font-mono text-sm text-dim">connecting to github</p>
       ) : (
-        <ul className="divide-y divide-line font-mono text-xs sm:text-sm">
+        <ul
+          tabIndex={0}
+          aria-label="Recent GitHub activity"
+          className="feed-scroll max-h-72 divide-y divide-line overflow-y-auto pr-2 font-mono text-xs sm:text-sm"
+        >
           {data?.feed.map((e) => (
             <li
               key={e.id}
@@ -295,27 +319,6 @@ function Feed({ others }: { others: GhRepo[] }) {
             </li>
           )}
         </ul>
-      )}
-      {others.length > 0 && (
-        <div className="mt-4 border-t border-line pt-4">
-          <div className="mb-3 font-mono text-xs text-dim">
-            {"// "}GITHUB_WALL · MORE_REPOSITORIES ({others.length})
-          </div>
-          <div className="flex flex-wrap gap-2">
-            {others.map((r) => (
-              <a
-                key={r.name}
-                href={r.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                onMouseEnter={() => sfx.blip()}
-                className="border border-line bg-panel/60 px-3 py-1.5 font-mono text-xs text-ice transition hover:border-lime hover:text-lime"
-              >
-                {r.name} <span className="text-dim">· {r.language ?? "—"}</span>
-              </a>
-            ))}
-          </div>
-        </div>
       )}
     </div>
   );
@@ -351,6 +354,7 @@ export default function Projects() {
       line: IN_PROGRESS.line,
       repo: find(IN_PROGRESS.repo),
       href: `${PROFILE.github}/${IN_PROGRESS.repo}`,
+      caseStudy: IN_PROGRESS.caseStudy,
     },
     {
       key: "iskoolmate",
@@ -360,6 +364,7 @@ export default function Projects() {
       statusClass: "text-coral",
       blurb: FLAGSHIP.summary,
       line: FLAGSHIP.line,
+      caseStudy: FLAGSHIP.caseStudy,
       note: "Company project · no public repository",
     },
   ];

@@ -61,7 +61,7 @@ export async function GET() {
 
   // Recent public events, topped up with each repo's latest push (for repos with no recent event)
   // so the feed is never blank or a single line. Newest first.
-  const fromEvents = (events ?? []).slice(0, 8).map((e) => ({
+  const fromEvents = (events ?? []).slice(0, 30).map((e) => ({
     id: e.id,
     kind: e.type.replace("Event", "").toUpperCase(),
     repo: e.repo.name.split("/")[1] ?? e.repo.name,
@@ -80,7 +80,7 @@ export async function GET() {
       text: "latest push to default branch",
       at: r.pushedAt,
     }));
-  const feed = [...fromEvents, ...fromPushes].sort((x, y) => +new Date(y.at) - +new Date(x.at)).slice(0, 8);
+  const feed = [...fromEvents, ...fromPushes].sort((x, y) => +new Date(y.at) - +new Date(x.at)).slice(0, 30);
 
   return NextResponse.json({
     ok: Boolean(repos),
