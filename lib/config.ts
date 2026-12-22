@@ -46,7 +46,7 @@ export type CaseStudy = {
   contribution: string[];
 };
 
-/** Optional `image`: put a screenshot in public/projects/ and set e.g. "/projects/meetcircle.png". */
+/** Featured = the code projects shown as cards. Everything else lives in the GitHub wall. Optional `image`: put a screenshot in public/projects/ and set e.g. "/projects/meetcircle.png". */
 export const FEATURED: {
   repo: string;
   title: string;
@@ -84,42 +84,6 @@ export const FEATURED: {
         "Designed the responsive UI for a better user experience",
       ],
     },
-  },
-  {
-    repo: "Mockmate",
-    image: "/projects/mockmate.jpg",
-    title: "MockMate.AI",
-    blurb:
-      "AI voice-interview practice app. React + Spline 3D frontend; Express/MongoDB backend with OpenAI, résumé parsing (PDF/DOCX) and PDF export.",
-    stack: ["React", "OpenAI", "Express", "MongoDB"],
-  },
-  {
-    repo: "RetailOne",
-    image: "/projects/retailone.jpg",
-    title: "RetailOne",
-    blurb:
-      "Full-stack retail application: React + Redux dashboard with charts, and an Express/MongoDB API with JWT auth and Redis, containerised with Docker Compose.",
-    stack: ["React", "Redux", "Express", "MongoDB", "Redis", "Docker"],
-  },
-  {
-    repo: "mealnest",
-    image: "/projects/mealnest.jpg",
-    title: "MealNest",
-    blurb:
-      "Full-stack web app with a React frontend using Socket.IO for real-time updates, and an Express API with JWT auth and email notifications.",
-    stack: ["React", "Socket.IO", "Express", "MongoDB"],
-  },
-  {
-    repo: "Social-Feed",
-    title: "Social Feed",
-    blurb: "Full-stack social feed application with separate frontend and backend codebases.",
-    stack: ["JavaScript", "Full-stack"],
-  },
-  {
-    repo: "Astratech_AI",
-    title: "AstraTech AI",
-    blurb: "Next.js 15 (App Router) + TypeScript site for AstraTech AI, a developer community and academy in Jamshedpur.",
-    stack: ["Next.js", "TypeScript", "Tailwind"],
   },
 ];
 
@@ -233,6 +197,12 @@ export const ACHIEVEMENTS = [
 export const INTERESTS = ["Backend Engineering", "Full-Stack Development", "Cloud Computing", "Software Architecture"];
 
 /** Flagship work project — no public repo, so it is described here instead of linked. */
+export const IN_PROGRESS = {
+  name: "Frameloop",
+  status: "IN PROGRESS",
+  summary: "Currently being built. Details and code will appear here once there is something real to show.",
+};
+
 export const FLAGSHIP = {
   name: "iSkoolMate",
   type: "ERP-based school management system",

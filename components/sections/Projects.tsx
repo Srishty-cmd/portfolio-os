@@ -5,7 +5,7 @@ import { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
 import { AnimatePresence, motion, useMotionValue, useSpring, useTransform } from "motion/react";
 import Reveal, { SectionTitle } from "../Reveal";
-import { FEATURED, FLAGSHIP, PROFILE, type CaseStudy } from "@/lib/config";
+import { FEATURED, FLAGSHIP, IN_PROGRESS, PROFILE, type CaseStudy } from "@/lib/config";
 import { sfx } from "@/lib/sound";
 import { timeAgo, useGithub, type GhRepo } from "../GithubProvider";
 
@@ -87,35 +87,54 @@ function CaseFile({ title, cs, onClose }: { title: string; cs: CaseStudy; onClos
   );
 }
 
-function Flagship() {
+function StaticCard({
+  idx,
+  name,
+  status,
+  statusClass,
+  title,
+  blurb,
+  facts,
+  note,
+}: {
+  idx: number;
+  name: string;
+  status: string;
+  statusClass: string;
+  title: string;
+  blurb: string;
+  facts?: [string, string][];
+  note: string;
+}) {
+  const acc = ACCENTS[idx % ACCENTS.length];
   return (
-    <div data-r className="panel mb-8 overflow-hidden border-lime/40">
-      <div className="grid gap-0 md:grid-cols-12">
-        <div className="bg-grid relative flex flex-col justify-between bg-panel2 p-6 md:col-span-4">
-          <span className="font-mono text-[11px] tracking-widest text-coral">[ FLAGSHIP // WORK PROJECT ]</span>
-          <span className="my-4 font-pixel text-6xl uppercase leading-none text-lime glow-lime sm:text-7xl">{FLAGSHIP.name}</span>
-          <span className="flex items-center gap-2 font-mono text-[11px] text-lime">
-            <span className="h-1.5 w-1.5 animate-ping rounded-full bg-lime" />
-            {FLAGSHIP.status}
-          </span>
+    <div data-r className="h-full">
+      <article className="panel panel-hover flex h-full flex-col justify-between p-5">
+        <div>
+          <div className="bg-grid relative -mx-5 -mt-5 mb-4 flex h-32 flex-col justify-between overflow-hidden border-b border-line bg-panel2 p-3" aria-hidden>
+            <span className={`font-mono text-[10px] tracking-widest ${acc}`}>[PROJECT_{String(idx + 1).padStart(2, "0")}]</span>
+            <span className={`font-pixel text-5xl uppercase leading-none glow-lime ${acc}`}>{name}</span>
+          </div>
+          <div className="mb-3 flex items-center justify-between font-mono text-[11px]">
+            <span className={`flex items-center gap-1.5 ${statusClass}`}>
+              <span className="h-1.5 w-1.5 animate-ping rounded-full bg-current" /> {status}
+            </span>
+          </div>
+          <h3 className="font-pixel text-3xl uppercase tracking-wide text-ice">{title}</h3>
+          <p className="mt-2 text-sm leading-relaxed text-dim">{blurb}</p>
+          {facts && (
+            <dl className="mt-4 grid gap-2 font-mono text-xs">
+              {facts.map(([k, v]) => (
+                <div key={k} className="border border-line bg-void/50 p-2">
+                  <dt className="text-violet">{k}</dt>
+                  <dd className="text-ice">{v}</dd>
+                </div>
+              ))}
+            </dl>
+          )}
         </div>
-        <div className="p-6 md:col-span-8">
-          <h3 className="font-pixel text-3xl uppercase tracking-wide text-ice">{FLAGSHIP.type}</h3>
-          <p className="mt-3 text-sm leading-relaxed text-dim sm:text-base">{FLAGSHIP.summary}</p>
-          <dl className="mt-5 grid gap-3 font-mono text-xs sm:grid-cols-3">
-            {[
-              ["ROLE", FLAGSHIP.role],
-              ["COMPANY", FLAGSHIP.org],
-              ["CODE", "Company project — no public repository"],
-            ].map(([k, v]) => (
-              <div key={k} className="border border-line bg-void/50 p-3">
-                <dt className="mb-1 text-violet">{k}</dt>
-                <dd className="text-ice">{v}</dd>
-              </div>
-            ))}
-          </dl>
-        </div>
-      </div>
+        <div className="mt-5 border-t border-line pt-3 font-mono text-[11px] text-dim">{note}</div>
+      </article>
     </div>
   );
 }
@@ -265,18 +284,39 @@ export default function Projects() {
     <section id="projects" className="border-t border-line py-24">
       <Reveal className="mx-auto max-w-7xl px-4 sm:px-6">
         <SectionTitle idx="04" tag="BUILDS" title="PROJECTS // LIVE" />
-        <Flagship />
         <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
           {FEATURED.map((f, i) => (
             <Card key={f.repo} f={f} idx={i} loading={loading} repo={data?.repos.find((r) => r.name === f.repo)} />
           ))}
+          <StaticCard
+            idx={1}
+            name={IN_PROGRESS.name}
+            status={IN_PROGRESS.status}
+            statusClass="text-violet"
+            title={IN_PROGRESS.name}
+            blurb={IN_PROGRESS.summary}
+            note="No public repository yet"
+          />
+          <StaticCard
+            idx={2}
+            name={FLAGSHIP.name}
+            status={FLAGSHIP.status}
+            statusClass="text-lime"
+            title={FLAGSHIP.type}
+            blurb={FLAGSHIP.summary}
+            facts={[
+              ["ROLE", FLAGSHIP.role],
+              ["COMPANY", FLAGSHIP.org],
+            ]}
+            note="Company project — no public repository"
+          />
         </div>
 
         <Feed />
 
         {others.length > 0 && (
           <div data-r className="mt-8">
-            <div className="mb-3 font-mono text-xs text-dim">{"// "}MORE_REPOSITORIES ({others.length})</div>
+            <div className="mb-3 font-mono text-xs text-dim">{"// "}GITHUB_WALL · MORE_REPOSITORIES ({others.length})</div>
             <div className="flex flex-wrap gap-2">
               {others.map((r) => (
                 <a

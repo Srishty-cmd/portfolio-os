@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
-import { EXPERIENCE, FEATURED, LEADERSHIP, NAV, PROFILE, SKILLS } from "@/lib/config";
+import { EXPERIENCE, FEATURED, FLAGSHIP, IN_PROGRESS, LEADERSHIP, NAV, PROFILE, SKILLS } from "@/lib/config";
 import { getMuted, initAudio, setMuted, sfx } from "@/lib/sound";
 
 type Line = { kind: "in" | "out" | "err"; text: string };
@@ -42,7 +42,14 @@ function exec(raw: string): { out: string[]; clear?: boolean; close?: boolean; e
     case "skills":
       return { out: SKILLS.map((g) => `${g.group.padEnd(14)} ${g.items.join(", ")}`) };
     case "projects":
-      return { out: FEATURED.map((f) => `▸ ${f.title.padEnd(14)} ${f.stack.join(" · ")}`) };
+      return {
+        out: [
+          ...FEATURED.map((f) => `▸ ${f.title.padEnd(14)} ${f.stack.join(" · ")}`),
+          `▸ ${IN_PROGRESS.name.padEnd(14)} in progress`,
+          `▸ ${FLAGSHIP.name.padEnd(14)} work project · heading to production`,
+          "more repos: see the GitHub wall under Projects",
+        ],
+      };
     case "email":
       return { out: [PROFILE.email || "email not configured"] };
     case "github":
