@@ -55,7 +55,7 @@ export default function Hero({ ready }: { ready: boolean }) {
 
   const stats = [
     { k: "PUBLIC_REPOS", v: data?.user?.repos ?? "--", c: "text-lime" },
-    { k: "GITHUB_FOLLOWERS", v: data?.user?.followers ?? "--", c: "text-violet" },
+    { k: "LANGUAGES", v: data ? new Set(data.repos.map((r) => r.language).filter(Boolean)).size : "--", c: "text-violet" },
     { k: "STACK", v: "MERN", c: "text-ice" },
     { k: "GRAD_YEAR", v: "2027", c: "text-coral" },
   ];
