@@ -4,11 +4,10 @@ import { getMuted, stopWelcome } from "@/lib/sound";
 export const INTRO_LINES: { at: number; text: string }[] = [
   { at: 0, text: "Hello. I am the robot core of Srishty's portfolio." },
   { at: 3.6, text: "Srishty is a full stack developer from Jamshedpur." },
-  { at: 6.34, text: "Currently at Techcoder Software, building iSkoolMate, an ERP system for schools." },
-  { at: 11.7, text: "The stack is MERN. BCA student, graduating in 2027." },
-  { at: 17.17, text: "Scroll down to explore the projects. Thanks for visiting." },
+  { at: 6.34, text: "A BCA student, graduating in 2027." },
+  { at: 9.93, text: "Scroll down to explore more. Thanks for visiting." },
 ];
-const TOTAL = 20.95;
+const TOTAL = 13.26;
 
 type State = { speaking: boolean; line: number };
 let state: State = { speaking: false, line: -1 };
