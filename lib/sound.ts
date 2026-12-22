@@ -82,3 +82,22 @@ export const sfx = {
     tone(2093, 0.12, "sine", 0.04, 0.08);
   },
 };
+
+/* Robot voice line: "Welcome to Srishty's portfolio." (pre-rendered, public/welcome.wav) */
+let voiceEl: HTMLAudioElement | null = null;
+export function playWelcome(delay = 0.45) {
+  if (typeof window === "undefined" || muted) return;
+  if (!voiceEl) {
+    voiceEl = new Audio("/welcome.wav");
+    voiceEl.volume = 0.8;
+  }
+  const el = voiceEl;
+  setTimeout(() => {
+    if (muted) return;
+    el.currentTime = 0;
+    void el.play().catch(() => {});
+  }, delay * 1000);
+}
+export function stopWelcome() {
+  voiceEl?.pause();
+}

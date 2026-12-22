@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { getGsap } from "@/lib/gsap";
-import { initAudio, loadMuted, sfx } from "@/lib/sound";
+import { initAudio, loadMuted, playWelcome, sfx, stopWelcome } from "@/lib/sound";
 import { PROFILE } from "@/lib/config";
 import { getPlain, loadPlain, setPlain } from "@/lib/prefs";
 
@@ -12,7 +12,7 @@ const LINES: { text: string; ok?: boolean }[] = [
   { text: "calibrating servos", ok: true },
   { text: `linking github://${PROFILE.handle}`, ok: true },
   { text: "loading neural personality core", ok: true },
-  { text: "ACCESS GRANTED — welcome, human." },
+  { text: "ACCESS GRANTED — welcome to Srishty's portfolio." },
 ];
 
 export default function BootSequence({ onDone }: { onDone: () => void }) {
@@ -128,12 +128,14 @@ export default function BootSequence({ onDone }: { onDone: () => void }) {
 
     t.call(() => {
       sfx.granted();
+      playWelcome();
       gsap.to(q("[data-flash]"), { opacity: 0.25, duration: 0.1, yoyo: true, repeat: 3 });
     }, undefined, at);
-    t.call(finish, undefined, at + 0.9);
+    t.call(finish, undefined, at + 2.1);
   }, [finish]);
 
   const skip = () => {
+    stopWelcome();
     tl.current?.kill();
     finish();
   };
