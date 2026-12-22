@@ -1,7 +1,7 @@
 # SRISHTY.OS — Implementation Plan
 
 Rule for every step: **build → verify (types · lint · build · browser) → commit → push → next step.**
-Commits use conventional messages (`feat:`, `fix:`, `docs:`, `chore:`). Repo: `Srishty-cmd/portfolio-os` (private).
+Commits use conventional messages (`feat:`, `fix:`, `docs:`, `chore:`). Repo: `Srishty-cmd/portfolio-os`.
 
 ```mermaid
 flowchart TD

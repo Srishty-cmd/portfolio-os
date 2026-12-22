@@ -312,6 +312,18 @@ function Feed() {
           )}
         </ul>
       )}
+      <div className="mt-3 border-t border-line pt-3 font-mono text-xs">
+        <a
+          href={`${PROFILE.github}?tab=repositories`}
+          target="_blank"
+          rel="noopener noreferrer"
+          onMouseEnter={() => sfx.blip()}
+          onClick={() => sfx.beep()}
+          className="text-lime transition hover:underline"
+        >
+          [ VIEW ALL REPOSITORIES ↗ ]
+        </a>
+      </div>
     </div>
   );
 }

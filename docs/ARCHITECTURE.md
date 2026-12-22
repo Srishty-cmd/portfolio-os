@@ -10,7 +10,7 @@
 |---|---|
 | **Authentic, not a template** | Hard-coded "Neon Circuit" HUD theme, robot boot sequence, hand-built 3D robot (no stock models) |
 | **Feels alive** | Real-time GitHub feed (polled every 60 s), blinking/tracking robot, typed text, glitch title |
-| **Audible personality** | Web Audio synth: boot hum, typing ticks, hover blips, access-granted arpeggio — **zero audio files** |
+| **Audible personality** | Web Audio synth for all effects (boot hum, ticks, blips, arpeggio) plus two short pre-rendered robot voice clips (`public/welcome.wav`, `public/intro.wav`, local TTS + ring-mod/bit-crush) |
 | **Recruiter-friendly** | Skippable intro, mute toggle, fast load, readable content, working GitHub / LinkedIn / email links |
 | **Maintainable** | One config file (`lib/config.ts`) drives all links, skills and featured projects |
 
@@ -70,10 +70,10 @@ flowchart TD
         │  (sessionStorage "sr-booted" → skipped on revisit in same session)
         ▼
 [ Wipe transition → Portfolio ]
-   HOME (3D robot, typed roles, stats)
+   HOME (3D robot + HEAR INTRO, typed role, section-jump buttons)
    ABOUT (terminal "whoami" + manifest)
    SKILLS (module cards + ticker)
-   PROJECTS (3D-tilt cards + LIVE GitHub feed)
+   PROJECTS (3 cards with case files + scrollable LIVE GitHub feed)
    CONTACT (terminal-style form → API / mailto fallback)
 ```
 
@@ -86,6 +86,7 @@ app/
   globals.css           Neon Circuit theme tokens + HUD utilities (.panel, .glitch, .scanlines…)
   api/github/route.ts   cached GitHub aggregation endpoint
   api/contact/route.ts  validated contact endpoint (honeypot, Resend)
+  api/visits/route.ts   visitor counter (Upstash Redis in production, local file in dev)
 components/
   Site.tsx              client shell: boot → providers → sections
   BootSequence.tsx      GSAP timeline + SVG robot + typed terminal + sound
@@ -95,10 +96,15 @@ components/
   three/RobotScene.tsx  robot (pointer tracking, blink, click reaction), stars, grid floor
   Timeline.tsx          scroll-drawn rail (GSAP scrub) for Experience + Community
   Terminal.tsx          hidden command console (press `, or the >_ navbar button)
-  sections/             Hero, About, Experience, Skills, Projects, Leadership, Education, Contact, Footer
+  VisitorCounter.tsx    footer counter (once per browser, hides itself if unconfigured)
+  RevealEmail.tsx       click-to-reveal email + copy
+  StaticRobot.tsx       SVG fallback when WebGL is unavailable
+  sections/             Hero, RecruiterStrip, About, Experience, Skills, Projects, Leadership, Education, Contact, Footer
 lib/
   config.ts             PROFILE, NAV, SKILLS, FEATURED  ← edit content here
-  sound.ts              Web Audio synth + mute store
+  sound.ts              Web Audio synth + mute store + welcome voice clip
+  intro.ts              robot self-intro: audio, timed captions, speaking state
+  prefs.ts              plain-view store + WebGL check
   gsap.ts               one-time GSAP plugin registration
 docs/ARCHITECTURE.md    this file
 scripts/autosync.sh     commit + push helper (used by Claude Code Stop hook)
@@ -133,8 +139,9 @@ Signature motifs: cut-corner panels with lime brackets, blueprint grid, CRT scan
 | Variable | Required | Purpose |
 |---|---|---|
 | `NEXT_PUBLIC_CONTACT_EMAIL` | recommended | shows EMAIL link + mailto fallback |
-| `GITHUB_TOKEN` | no | raise GitHub rate limit |
+| `GITHUB_TOKEN` | recommended | raise GitHub rate limit (without it the feed can go blank when the 60/h limit is hit) |
 | `RESEND_API_KEY`, `CONTACT_TO`, `CONTACT_FROM` | no | real email delivery |
+| `UPSTASH_REDIS_REST_URL`, `UPSTASH_REDIS_REST_TOKEN` | production only | visitor counter storage (dev uses `.data/visits.json`) |
 
 Copy `.env.example` → `.env.local`. `.env*` is git-ignored (except the example).
 
@@ -147,20 +154,26 @@ Copy `.env.example` → `.env.local`. `.env*` is git-ignored (except the example
 | 3 Content & live data (LinkedIn content model, About, Experience, Skills, Projects + GitHub feed, Community, Education, Contact) | ✅ done |
 | 4 Polish (favicon, OG image, terminal easter egg `` ` ``, click-to-reveal email, a11y/SEO metadata, résumé hook) | ✅ done |
 | 5 Verify (Edge headless at 390/1024/1440: no JS errors, no overflow; Lighthouse mobile: Perf 98 · A11y 96→fixed · BP 100 · SEO 100) | ✅ done |
-| 6 Deploy (Vercel + env vars) | ⏸ deferred by owner |
+| 6 Content pass (case files, Frameloop, feed, skills, robot intro, visitor counter) | ✅ done |
+| 7 Deploy (Vercel + env vars) | ⏸ deferred by owner |
 
-### Added in the credibility pass
-- **RecruiterStrip** under the hero: résumé · LinkedIn · GitHub · reveal-email (visible without scrolling)
-- **Plain view** (`lib/prefs.ts`): navbar `PLAIN` toggle or "skip intro · view plain version" on boot → no 3D, no motion, no intro; persisted. Also auto-fallback to a static SVG robot if WebGL is unavailable
-- **Projects**: flagship card (iSkoolMate), thumbnail slot per project (`image` in `FEATURED`, otherwise a generated poster), **CASE FILE** modal (MeetCircle) written only from facts in the repo + résumé
-- Themed **404**, **GitHub Actions CI** (tsc · lint · build)
+### Added since the first build
+- **RecruiterStrip** under the hero: résumé · LinkedIn · GitHub · reveal-email
+- **Plain view** (`lib/prefs.ts`) and a static SVG robot when WebGL is unavailable; themed 404; GitHub Actions CI (tsc · lint · build)
+- **Projects** are now three equal cards (MeetCircle, Frameloop, iSkoolMate), each with a **CASE FILE** modal written only from facts in the repos, docs and résumé. Frameloop's built and planned work are kept in separate sections. iSkoolMate's case file is deliberately minimal (company project, no public repository)
+- Below the cards: one **scrollable live GitHub feed** (up to 30 items, repo names link to GitHub) and a "view all repositories" link. The old repo tag wall and the other five project cards were removed
+- **Robot intro**: click the robot or `HEAR INTRO` for a spoken intro with live captions (`lib/intro.ts`, `public/intro.wav`); the boot also plays a short welcome clip
+- **Visitor counter** in the footer via `/api/visits`
+- **Themed profile photo** in About; hero simplified to name, role and section-jump buttons
+- GitHub polling keeps the last good data when GitHub rate-limits, and shows an honest message instead of "no activity"
 
 ### Owner to-do
-- Project screenshots → `public/projects/<name>.png`, then set `image` in `lib/config.ts` (`FEATURED`)
-- Profile photo → `public/me.jpg` and `NEXT_PUBLIC_PHOTO_URL=/me.jpg`
-- Newer résumé (current `public/resume.pdf` shows phone + email in plain text)
-- Contact delivery: Resend key + `CONTACT_TO` in `.env.local`
-- Live-demo URLs (GitHub repo "Website" field) · case files for MockMate / RetailOne when ready
+- Deploy to Vercel and add the env vars above (`GITHUB_TOKEN`, Resend, Upstash, contact email)
+- Replace `public/resume.pdf` with a version without phone number and email (the repo is public, so the current file is exposed)
+- iSkoolMate facts that can be shared (modules, role details, tech stack) for its case file
+- Real About-section text in the owner's own voice
+- MeetCircle: sample data and a demo login, then a live URL
+- Short descriptions on the GitHub repos
 
 ## 10. Git workflow
 - `main` is the deployable branch; commits are small and conventional (`feat:`, `fix:`, `docs:`, `chore:`).

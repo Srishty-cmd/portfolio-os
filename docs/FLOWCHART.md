@@ -61,7 +61,7 @@ flowchart LR
   A[Your LinkedIn text] --> B[Structure into config.ts]
   B --> C[Build sections one by one]
   C --> D[Local check: lint · types · build · browser]
-  D --> E[Commit + push → private repo portfolio-os]
+  D --> E[Commit + push → repo portfolio-os]
   E --> F[Deploy on Vercel + env vars]
   F --> G([Live portfolio])
   D -- fix --> C
