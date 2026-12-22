@@ -14,8 +14,8 @@ export const PROFILE = {
   email: process.env.NEXT_PUBLIC_CONTACT_EMAIL ?? "",
   // Résumé lives at public/resume.pdf (replace the file to update it).
   resume: process.env.NEXT_PUBLIC_RESUME_URL ?? "/resume.pdf",
-  // Optional profile photo: put it at public/me.jpg and set NEXT_PUBLIC_PHOTO_URL=/me.jpg
-  photo: process.env.NEXT_PUBLIC_PHOTO_URL ?? "",
+  // Profile photo (themed edit lives at public/me.jpg); override with NEXT_PUBLIC_PHOTO_URL, or set it empty to hide.
+  photo: process.env.NEXT_PUBLIC_PHOTO_URL ?? "/me.jpg",
 } as const;
 
 export const NAV = [
@@ -57,6 +57,7 @@ export const FEATURED: {
 }[] = [
   {
     repo: "meetcircle",
+    image: "/projects/meetcircle.jpg",
     title: "MeetCircle",
     blurb:
       "Community event platform for discovering and organizing meetups, sports and local events — event creation, dashboard management, participant tracking and REST APIs.",
@@ -86,6 +87,7 @@ export const FEATURED: {
   },
   {
     repo: "Mockmate",
+    image: "/projects/mockmate.jpg",
     title: "MockMate.AI",
     blurb:
       "AI voice-interview practice app. React + Spline 3D frontend; Express/MongoDB backend with OpenAI, résumé parsing (PDF/DOCX) and PDF export.",
@@ -93,6 +95,7 @@ export const FEATURED: {
   },
   {
     repo: "RetailOne",
+    image: "/projects/retailone.jpg",
     title: "RetailOne",
     blurb:
       "Full-stack retail application: React + Redux dashboard with charts, and an Express/MongoDB API with JWT auth and Redis, containerised with Docker Compose.",
@@ -100,6 +103,7 @@ export const FEATURED: {
   },
   {
     repo: "mealnest",
+    image: "/projects/mealnest.jpg",
     title: "MealNest",
     blurb:
       "Full-stack web app with a React frontend using Socket.IO for real-time updates, and an Express API with JWT auth and email notifications.",

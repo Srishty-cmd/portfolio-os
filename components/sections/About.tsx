@@ -43,8 +43,9 @@ export default function About() {
           <div data-r className="panel p-6 lg:col-span-5">
             <div className="mb-4 font-mono text-xs text-lime">[ PROFILE_MANIFEST ]</div>
             {PROFILE.photo && (
-              <div className="relative mb-4 aspect-square w-40 overflow-hidden border border-lime/50 shadow-[0_0_20px_rgba(182,255,59,0.2)]">
-                <Image src={PROFILE.photo} alt="Srishty" fill sizes="160px" className="object-cover" />
+              <div className="relative mb-4 aspect-[4/5] w-44 overflow-hidden border border-lime/50 shadow-[0_0_20px_rgba(182,255,59,0.2)]">
+                <Image src={PROFILE.photo} alt="Srishty, full stack developer" fill sizes="176px" className="object-cover" />
+                <span className="absolute bottom-0 left-0 bg-void/80 px-2 py-0.5 font-mono text-[10px] text-lime">ID: SRISHTY.OS</span>
               </div>
             )}
             <dl className="divide-y divide-line font-mono text-sm">
