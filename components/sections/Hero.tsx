@@ -7,6 +7,7 @@ import { initAudio, sfx } from "@/lib/sound";
 import { getPlain, hasWebGL, subscribePlain } from "@/lib/prefs";
 import StaticRobot from "../StaticRobot";
 import { useGithub } from "../GithubProvider";
+import { INTRO_LINES, getIntro, startIntro, stopIntro, subscribeIntro } from "@/lib/intro";
 
 const RobotScene = dynamic(() => import("../three/RobotScene"), {
   ssr: false,
@@ -52,6 +53,7 @@ export default function Hero({ ready }: { ready: boolean }) {
   const reduced = useSyncExternalStore(reducedStore.sub, reducedStore.get, () => false);
   const plain = useSyncExternalStore(subscribePlain, getPlain, () => false);
   const webgl = useSyncExternalStore(() => () => {}, hasWebGL, () => true);
+  const intro = useSyncExternalStore(subscribeIntro, getIntro, getIntro);
 
   const stats = [
     { k: "PUBLIC_REPOS", v: data?.user?.repos ?? "--", c: "text-lime" },
@@ -143,6 +145,24 @@ export default function Hero({ ready }: { ready: boolean }) {
         <div className="relative h-[420px] sm:h-[520px] lg:h-[640px]">
           <div className="absolute left-2 top-2 z-10 font-mono text-[10px] text-lime/70">{plain || !webgl ? "[STATIC_CORE]" : "[3D_CORE // CLICK THE ROBOT]"}</div>
           <div className="absolute bottom-2 right-2 z-10 font-mono text-[10px] text-violet">TRACKING: POINTER</div>
+          <button
+            type="button"
+            onClick={() => {
+              initAudio();
+              if (intro.speaking) stopIntro();
+              else startIntro();
+            }}
+            className="absolute right-2 top-2 z-10 border border-lime/50 bg-void/70 px-3 py-1.5 font-mono text-[11px] text-lime transition hover:bg-lime hover:text-void"
+          >
+            {intro.speaking ? "[ ■ STOP ]" : "[ ▶ HEAR INTRO ]"}
+          </button>
+          {intro.speaking && intro.line >= 0 && (
+            <div role="status" aria-live="polite" className="absolute inset-x-3 bottom-8 z-10 border border-lime/40 bg-void/85 px-4 py-3 font-mono text-xs leading-relaxed text-ice shadow-[0_0_24px_rgba(182,255,59,0.15)] sm:inset-x-8 sm:text-sm">
+              <span className="text-lime">&gt; </span>
+              {INTRO_LINES[intro.line].text}
+              <span className="cursor" />
+            </div>
+          )}
           {ready && (plain || !webgl ? <StaticRobot /> : <RobotScene reduced={reduced} />)}
         </div>
       </div>

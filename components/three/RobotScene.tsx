@@ -5,6 +5,7 @@ import { Canvas, useFrame } from "@react-three/fiber";
 import { Float, RoundedBox, Stars } from "@react-three/drei";
 import * as THREE from "three";
 import { sfx, initAudio } from "@/lib/sound";
+import { getIntro, startIntro, stopIntro } from "@/lib/intro";
 
 const LIME = "#b6ff3b";
 const VIOLET = "#8b5cff";
@@ -27,7 +28,9 @@ function Robot() {
       g.rotation.x = THREE.MathUtils.damp(g.rotation.x, -state.pointer.y * 0.3, 4, dt);
     }
     // blink every ~3.5s
-    const blink = Math.abs(((t % 3.5) - 3.3)) < 0.08 ? 0.1 : 1;
+    const talking = getIntro().speaking;
+    // while speaking, eyes pulse like a voice meter
+    const blink = talking ? 0.55 + Math.abs(Math.sin(t * 11)) * 0.6 : Math.abs(((t % 3.5) - 3.3)) < 0.08 ? 0.1 : 1;
     [eyeL.current, eyeR.current].forEach((e) => {
       if (!e) return;
       e.scale.y = THREE.MathUtils.damp(e.scale.y, blink, 30, dt);
@@ -36,7 +39,7 @@ function Robot() {
     });
     if (ring.current) ring.current.rotation.z = t * 0.8;
     if (bulb.current) {
-      const s = 1 + Math.sin(t * 5) * 0.25;
+      const s = 1 + Math.sin(t * (talking ? 14 : 5)) * 0.25;
       bulb.current.scale.setScalar(s);
     }
   });
@@ -46,6 +49,8 @@ function Robot() {
     sfx.beep();
     setExcited(true);
     setTimeout(() => setExcited(false), 900);
+    if (getIntro().speaking) stopIntro();
+    else startIntro();
   };
 
   return (
