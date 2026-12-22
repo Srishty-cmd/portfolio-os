@@ -45,7 +45,7 @@ function exec(raw: string): { out: string[]; clear?: boolean; close?: boolean; e
       return {
         out: [
           ...FEATURED.map((f) => `▸ ${f.title.padEnd(14)} ${f.stack.join(" · ")}`),
-          `▸ ${IN_PROGRESS.name.padEnd(14)} in progress`,
+          `▸ ${IN_PROGRESS.name.padEnd(14)} ${IN_PROGRESS.stack.slice(0, 4).join(" · ")} (in progress)`,
           `▸ ${FLAGSHIP.name.padEnd(14)} work project · heading to production`,
           "more repos: see the GitHub wall under Projects",
         ],

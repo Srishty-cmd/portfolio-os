@@ -199,8 +199,16 @@ export const INTERESTS = ["Backend Engineering", "Full-Stack Development", "Clou
 /** Flagship work project — no public repo, so it is described here instead of linked. */
 export const IN_PROGRESS = {
   name: "Frameloop",
-  status: "IN PROGRESS",
-  summary: "Currently being built. Details and code will appear here once there is something real to show.",
+  repo: "FrameLoop",
+  status: "IN PROGRESS · FOUNDATION BUILT",
+  title: "Circular eyewear marketplace",
+  summary:
+    "AI-powered marketplace for India to buy, sell, exchange and donate pre-owned spectacles and sunglasses. Academic project with synthetic prescriptions and simulated payments.",
+  stack: ["Next.js", "Express", "TypeScript", "Prisma", "Supabase", "Tailwind"],
+  facts: [
+    ["BUILT", "Auth, roles, secured API, customer + admin apps, tests"],
+    ["NEXT", "Listings, prescription matching, orders, eyewear passport"],
+  ] as [string, string][],
 };
 
 export const FLAGSHIP = {

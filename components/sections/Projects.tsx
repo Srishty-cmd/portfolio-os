@@ -95,7 +95,9 @@ function StaticCard({
   title,
   blurb,
   facts,
+  stack,
   note,
+  href,
 }: {
   idx: number;
   name: string;
@@ -104,7 +106,9 @@ function StaticCard({
   title: string;
   blurb: string;
   facts?: [string, string][];
+  stack?: string[];
   note: string;
+  href?: string;
 }) {
   const acc = ACCENTS[idx % ACCENTS.length];
   return (
@@ -122,6 +126,15 @@ function StaticCard({
           </div>
           <h3 className="font-pixel text-3xl uppercase tracking-wide text-ice">{title}</h3>
           <p className="mt-2 text-sm leading-relaxed text-dim">{blurb}</p>
+          {stack && (
+            <div className="mt-4 flex flex-wrap gap-1.5">
+              {stack.map((t) => (
+                <span key={t} className="border border-line px-2 py-0.5 font-mono text-[10px] text-lime">
+                  {t}
+                </span>
+              ))}
+            </div>
+          )}
           {facts && (
             <dl className="mt-4 grid gap-2 font-mono text-xs">
               {facts.map(([k, v]) => (
@@ -133,7 +146,20 @@ function StaticCard({
             </dl>
           )}
         </div>
-        <div className="mt-5 border-t border-line pt-3 font-mono text-[11px] text-dim">{note}</div>
+        <div className="mt-5 border-t border-line pt-3 font-mono text-[11px] text-dim">
+          <div className={href ? "mb-3" : ""}>{note}</div>
+          {href && (
+            <a
+              href={href}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() => sfx.beep()}
+              className="inline-block border border-lime bg-lime/10 px-3 py-1.5 text-xs font-bold text-lime transition hover:bg-lime hover:text-void"
+            >
+              [ CODE ↗ ]
+            </a>
+          )}
+        </div>
       </article>
     </div>
   );
@@ -293,9 +319,12 @@ export default function Projects() {
             name={IN_PROGRESS.name}
             status={IN_PROGRESS.status}
             statusClass="text-violet"
-            title={IN_PROGRESS.name}
+            title={IN_PROGRESS.title}
             blurb={IN_PROGRESS.summary}
-            note="No public repository yet"
+            stack={IN_PROGRESS.stack}
+            facts={IN_PROGRESS.facts}
+            href={`${PROFILE.github}/${IN_PROGRESS.repo}`}
+            note="Public repository · work in progress"
           />
           <StaticCard
             idx={2}
