@@ -2,9 +2,9 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { getGsap } from "@/lib/gsap";
-import { initAudio, loadMuted, playWelcome, sfx, stopWelcome } from "@/lib/sound";
+import { initAudio, loadMuted, playWelcome, sfx } from "@/lib/sound";
 import { PROFILE } from "@/lib/config";
-import { getPlain, loadPlain, setPlain } from "@/lib/prefs";
+import { getPlain, loadPlain } from "@/lib/prefs";
 
 const LINES: { text: string; ok?: boolean }[] = [
   { text: "SRISHTY.OS v1.0 // cold start" },
@@ -60,27 +60,57 @@ export default function BootSequence({ onDone }: { onDone: () => void }) {
     setPhase("booting");
     sfx.boot();
     const { gsap } = getGsap();
-    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const reduced = window.matchMedia(
+      "(prefers-reduced-motion: reduce)",
+    ).matches;
     const q = gsap.utils.selector(root);
     const t = gsap.timeline({ defaults: { ease: "none" } });
     tl.current = t;
 
     // robot eyes power on, then idle blink
-    t.to(q("[data-eye]"), { scaleY: 1, opacity: 1, duration: 0.25, ease: "power2.out", transformOrigin: "50% 50%" }, 0.4);
+    t.to(
+      q("[data-eye]"),
+      {
+        scaleY: 1,
+        opacity: 1,
+        duration: 0.25,
+        ease: "power2.out",
+        transformOrigin: "50% 50%",
+      },
+      0.4,
+    );
     t.to(q("[data-bulb]"), { opacity: 1, duration: 0.2 }, 0.2);
-    gsap.to(q("[data-bulb]"), { scale: 1.5, transformOrigin: "50% 50%", duration: 0.5, yoyo: true, repeat: -1, ease: "sine.inOut" });
-    gsap.to(q("[data-eye]"), { scaleY: 0.08, duration: 0.07, yoyo: true, repeat: -1, repeatDelay: 1.6, delay: 1.2 });
+    gsap.to(q("[data-bulb]"), {
+      scale: 1.5,
+      transformOrigin: "50% 50%",
+      duration: 0.5,
+      yoyo: true,
+      repeat: -1,
+      ease: "sine.inOut",
+    });
+    gsap.to(q("[data-eye]"), {
+      scaleY: 0.08,
+      duration: 0.07,
+      yoyo: true,
+      repeat: -1,
+      repeatDelay: 1.6,
+      delay: 1.2,
+    });
 
     // progress
     const prog = { v: 0 };
-    t.to(prog, {
-      v: 100,
-      duration: reduced ? 1 : 4.2,
-      onUpdate: () => {
-        if (bar.current) bar.current.style.width = `${prog.v}%`;
-        if (pct.current) pct.current.textContent = `${Math.round(prog.v)}%`;
+    t.to(
+      prog,
+      {
+        v: 100,
+        duration: reduced ? 1 : 4.2,
+        onUpdate: () => {
+          if (bar.current) bar.current.style.width = `${prog.v}%`;
+          if (pct.current) pct.current.textContent = `${Math.round(prog.v)}%`;
+        },
       },
-    }, 0.4);
+      0.4,
+    );
 
     // typed terminal lines (imperative DOM = no React re-renders per char)
     let at = 0.6;
@@ -100,18 +130,30 @@ export default function BootSequence({ onDone }: { onDone: () => void }) {
       const dur = reduced ? 0.05 : Math.min(0.9, ln.text.length * 0.018);
       const o = { n: 0 };
       t.call(() => term.current?.appendChild(row), undefined, at);
-      t.to(o, {
-        n: ln.text.length,
-        duration: dur,
-        onUpdate: () => {
-          const n = Math.floor(o.n);
-          if (txt.textContent!.length !== n) {
-            txt.textContent = ln.text.slice(0, n);
-            if (n % 2 === 0) sfx.tick();
-          }
+      t.to(
+        o,
+        {
+          n: ln.text.length,
+          duration: dur,
+          onUpdate: () => {
+            const n = Math.floor(o.n);
+            if (txt.textContent!.length !== n) {
+              txt.textContent = ln.text.slice(0, n);
+              if (n % 2 === 0) sfx.tick();
+            }
+          },
         },
-      }, at);
-      if (ln.ok) t.call(() => { status.textContent = "[ OK ]"; sfx.ok(); }, undefined, at + dur + 0.05);
+        at,
+      );
+      if (ln.ok)
+        t.call(
+          () => {
+            status.textContent = "[ OK ]";
+            sfx.ok();
+          },
+          undefined,
+          at + dur + 0.05,
+        );
       at += dur + 0.25;
     });
 
@@ -125,19 +167,22 @@ export default function BootSequence({ onDone }: { onDone: () => void }) {
       ease: "none",
     });
 
-    t.call(() => {
-      sfx.granted();
-      playWelcome();
-      gsap.to(q("[data-flash]"), { opacity: 0.25, duration: 0.1, yoyo: true, repeat: 3 });
-    }, undefined, at);
+    t.call(
+      () => {
+        sfx.granted();
+        playWelcome();
+        gsap.to(q("[data-flash]"), {
+          opacity: 0.25,
+          duration: 0.1,
+          yoyo: true,
+          repeat: 3,
+        });
+      },
+      undefined,
+      at,
+    );
     t.call(finish, undefined, at + 2.1);
   }, [finish]);
-
-  const skip = () => {
-    stopWelcome();
-    tl.current?.kill();
-    finish();
-  };
 
   if (phase === "done") return null;
 
@@ -148,22 +193,92 @@ export default function BootSequence({ onDone }: { onDone: () => void }) {
       style={{ clipPath: "inset(0 0 0% 0)" }}
     >
       <div className="scanlines pointer-events-none absolute inset-0 opacity-50" />
-      <div data-flash className="pointer-events-none absolute inset-0 bg-lime opacity-0" />
+      <div
+        data-flash
+        className="pointer-events-none absolute inset-0 bg-lime opacity-0"
+      />
 
       <div className="relative flex w-full max-w-xl flex-col items-center gap-6">
         {/* robot face */}
-        <svg viewBox="0 0 200 190" className="h-44 w-44 sm:h-52 sm:w-52" aria-hidden>
+        <svg
+          viewBox="0 0 200 190"
+          className="h-44 w-44 sm:h-52 sm:w-52"
+          aria-hidden
+        >
           <circle data-bulb cx="100" cy="14" r="6" fill="#ff4d6d" opacity="0" />
           <rect x="98" y="18" width="4" height="22" fill="#7c8ba3" />
-          <rect x="30" y="40" width="140" height="120" rx="18" fill="#0e1522" stroke="#b6ff3b" strokeOpacity="0.5" strokeWidth="2" />
-          <rect x="44" y="58" width="112" height="52" rx="10" fill="#04060a" stroke="#8b5cff" strokeOpacity="0.5" />
-          <rect data-eye x="62" y="72" width="26" height="24" fill="#b6ff3b" opacity="0" style={{ transform: "scaleY(0.05)", transformOrigin: "75px 84px" }} />
-          <rect data-eye x="112" y="72" width="26" height="24" fill="#b6ff3b" opacity="0" style={{ transform: "scaleY(0.05)", transformOrigin: "125px 84px" }} />
+          <rect
+            x="30"
+            y="40"
+            width="140"
+            height="120"
+            rx="18"
+            fill="#0e1522"
+            stroke="#b6ff3b"
+            strokeOpacity="0.5"
+            strokeWidth="2"
+          />
+          <rect
+            x="44"
+            y="58"
+            width="112"
+            height="52"
+            rx="10"
+            fill="#04060a"
+            stroke="#8b5cff"
+            strokeOpacity="0.5"
+          />
+          <rect
+            data-eye
+            x="62"
+            y="72"
+            width="26"
+            height="24"
+            fill="#b6ff3b"
+            opacity="0"
+            style={{ transform: "scaleY(0.05)", transformOrigin: "75px 84px" }}
+          />
+          <rect
+            data-eye
+            x="112"
+            y="72"
+            width="26"
+            height="24"
+            fill="#b6ff3b"
+            opacity="0"
+            style={{ transform: "scaleY(0.05)", transformOrigin: "125px 84px" }}
+          />
           {[0, 1, 2, 3, 4, 5, 6].map((i) => (
-            <rect key={i} data-mouth x={56 + i * 14} y="126" width="8" height="14" fill="#b6ff3b" opacity="0.9" style={{ transformOrigin: `${60 + i * 14}px 133px` }} />
+            <rect
+              key={i}
+              data-mouth
+              x={56 + i * 14}
+              y="126"
+              width="8"
+              height="14"
+              fill="#b6ff3b"
+              opacity="0.9"
+              style={{ transformOrigin: `${60 + i * 14}px 133px` }}
+            />
           ))}
-          <rect x="14" y="76" width="12" height="40" rx="4" fill="#8b5cff" opacity="0.7" />
-          <rect x="174" y="76" width="12" height="40" rx="4" fill="#8b5cff" opacity="0.7" />
+          <rect
+            x="14"
+            y="76"
+            width="12"
+            height="40"
+            rx="4"
+            fill="#8b5cff"
+            opacity="0.7"
+          />
+          <rect
+            x="174"
+            y="76"
+            width="12"
+            height="40"
+            rx="4"
+            fill="#8b5cff"
+            opacity="0.7"
+          />
         </svg>
 
         {/* terminal */}
@@ -174,7 +289,9 @@ export default function BootSequence({ onDone }: { onDone: () => void }) {
           </div>
           <div ref={term} className="min-h-[11.5rem]">
             {phase === "idle" && (
-              <p className="cursor font-mono text-sm text-dim">awaiting user input</p>
+              <p className="cursor font-mono text-sm text-dim">
+                awaiting user input
+              </p>
             )}
           </div>
           <div className="mt-3">
@@ -183,38 +300,27 @@ export default function BootSequence({ onDone }: { onDone: () => void }) {
               <span ref={pct}>0%</span>
             </div>
             <div className="h-2 w-full border border-line bg-void">
-              <div ref={bar} className="h-full bg-lime shadow-[0_0_12px_#b6ff3b]" style={{ width: "0%" }} />
+              <div
+                ref={bar}
+                className="h-full bg-lime shadow-[0_0_12px_#b6ff3b]"
+                style={{ width: "0%" }}
+              />
             </div>
           </div>
         </div>
 
-        {phase === "idle" ? (
-          <button
-            onClick={start}
-            className="group border border-lime bg-lime/10 px-8 py-3 font-mono text-sm font-bold tracking-widest text-lime transition hover:bg-lime hover:text-void"
-          >
-            [ CLICK TO INITIALIZE ]
-          </button>
-        ) : (
-          <button onClick={skip} className="font-mono text-xs tracking-widest text-dim underline-offset-4 hover:text-lime hover:underline">
-            [ SKIP ▸ ]
-          </button>
-        )}
         {phase === "idle" && (
-          <div className="flex flex-col items-center gap-2 font-mono text-[11px] text-dim">
-            <p>🔊 sound on · you can mute anytime from the navbar</p>
+          <>
             <button
-              onClick={() => {
-                setPlain(true);
-                        document.body.style.overflow = "";
-                setPhase("done");
-                onDone();
-              }}
-              className="text-dim underline underline-offset-4 hover:text-lime"
+              onClick={start}
+              className="group border border-lime bg-lime/10 px-8 py-3 font-mono text-sm font-bold tracking-widest text-lime transition hover:bg-lime hover:text-void"
             >
-              skip intro · view plain version
+              [ CLICK TO INITIALIZE ]
             </button>
-          </div>
+            <p className="font-mono text-[11px] text-dim">
+              🔊 sound on · you can mute anytime from the navbar
+            </p>
+          </>
         )}
       </div>
     </div>
