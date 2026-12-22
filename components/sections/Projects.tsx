@@ -304,7 +304,9 @@ function Feed() {
               <span className="text-dim">{timeAgo(e.at)}</span>
             </li>
           ))}
-          {!data?.feed.length && <li className="py-3 text-dim">no public activity found</li>}
+          {!data?.feed.length && <li className="py-3 text-dim">
+              {data && !data.ok ? "GitHub is busy right now (rate limit) · retrying in 60s" : "no public activity found"}
+            </li>}
         </ul>
       )}
     </div>

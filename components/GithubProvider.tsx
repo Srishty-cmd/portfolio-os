@@ -43,6 +43,11 @@ export default function GithubProvider({ children }: { children: React.ReactNode
         const res = await fetch("/api/github", { cache: "no-store" });
         const json = (await res.json()) as GhData;
         if (!alive) return;
+        // GitHub refused (rate limit / network): keep showing the last good data, retry next poll.
+        if (!json.ok) {
+          setData((prev) => (prev?.ok ? prev : json));
+          return;
+        }
         const ids = json.feed.map((f) => f.id);
         if (seen.current) {
           const novel = ids.filter((id) => !seen.current!.has(id));
