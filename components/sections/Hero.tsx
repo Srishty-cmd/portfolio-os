@@ -13,7 +13,7 @@ const RobotScene = dynamic(() => import("../three/RobotScene"), {
   ),
 });
 
-const ROLES = ["MERN STACK DEVELOPER", "WEB INTERFACE BUILDER", "BCA '27 // FUTURE ENGINEER", "PROBLEM SOLVER"];
+const ROLES = ["FULL STACK ENGINEER", "MERN STACK DEVELOPER", "TECH CLUB PRESIDENT", "GOOGLE STUDENT AMBASSADOR"];
 
 const reducedStore = {
   sub: (cb: () => void) => {
@@ -65,7 +65,7 @@ export default function Hero({ ready }: { ready: boolean }) {
         <div className={`transition-all duration-1000 ${ready ? "translate-y-0 opacity-100" : "translate-y-6 opacity-0"}`}>
           <div className="mb-4 inline-flex items-center gap-2 border border-lime/40 bg-lime/10 px-3 py-1 font-mono text-[11px] text-lime">
             <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-lime" />
-            [ONLINE // OPEN TO OPPORTUNITIES]
+            [ONLINE // FULL STACK ENGINEER @ TECHCODER]
           </div>
 
           <p className="font-mono text-sm text-dim">&gt; hello, world. i am</p>
@@ -78,8 +78,7 @@ export default function Hero({ ready }: { ready: boolean }) {
           <p className="cursor mt-4 h-8 font-mono text-base text-ice sm:text-lg">{role}</p>
 
           <p className="mt-5 max-w-xl text-base leading-relaxed text-dim sm:text-lg">
-            I build full-stack web apps with the MERN stack — from clean React interfaces to Node APIs and
-            databases. {PROFILE.tagline}, one commit at a time.
+            {PROFILE.summary}
           </p>
 
           <div className="mt-8 flex flex-wrap gap-3 font-mono text-xs">

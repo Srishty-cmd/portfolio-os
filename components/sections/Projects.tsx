@@ -132,7 +132,7 @@ export default function Projects() {
   return (
     <section id="projects" className="border-t border-line py-24">
       <Reveal className="mx-auto max-w-7xl px-4 sm:px-6">
-        <SectionTitle idx="03" tag="BUILDS" title="PROJECTS // LIVE" />
+        <SectionTitle idx="04" tag="BUILDS" title="PROJECTS // LIVE" />
         <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
           {FEATURED.map((f) => (
             <Card key={f.repo} f={f} loading={loading} repo={data?.repos.find((r) => r.name === f.repo)} />

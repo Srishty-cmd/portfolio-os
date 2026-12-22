@@ -68,13 +68,13 @@ export default function Navbar() {
             </span>
           </button>
 
-          <nav className="hidden items-center gap-1 md:flex" aria-label="Primary">
+          <nav className="hidden items-center lg:flex" aria-label="Primary">
             {NAV.map((n) => (
               <button
                 key={n.id}
                 onClick={() => go(n.id)}
                 onMouseEnter={() => sfx.blip()}
-                className={`relative px-3 py-2 font-mono text-xs tracking-wider transition-colors ${
+                className={`relative px-2.5 py-2 font-mono text-[11px] tracking-wider transition-colors ${
                   active === n.id ? "text-lime" : "text-dim hover:text-ice"
                 }`}
               >
@@ -112,7 +112,7 @@ export default function Navbar() {
               [GITHUB ↗]
             </a>
             <button
-              className="h-8 w-8 border border-line font-mono text-lime md:hidden"
+              className="h-8 w-8 border border-line font-mono text-lime lg:hidden"
               onClick={() => setOpen((v) => !v)}
               aria-label="Toggle menu"
               aria-expanded={open}
@@ -128,7 +128,7 @@ export default function Navbar() {
               initial={{ height: 0, opacity: 0 }}
               animate={{ height: "auto", opacity: 1 }}
               exit={{ height: 0, opacity: 0 }}
-              className="overflow-hidden border-t border-line md:hidden"
+              className="overflow-hidden border-t border-line lg:hidden"
             >
               <div className="flex flex-col p-3">
                 {NAV.map((n) => (

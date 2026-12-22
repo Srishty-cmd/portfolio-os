@@ -10,7 +10,7 @@ export default function Skills() {
   return (
     <section id="skills" className="border-t border-line bg-panel/30 py-24">
       <Reveal className="mx-auto max-w-7xl px-4 sm:px-6">
-        <SectionTitle idx="02" tag="MODULES" title="LOADED SKILLS" />
+        <SectionTitle idx="03" tag="MODULES" title="LOADED SKILLS" />
         <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
           {SKILLS.map((g, i) => (
             <div key={g.group} data-r className="panel panel-hover p-5">

@@ -6,6 +6,9 @@ import GithubProvider from "./GithubProvider";
 import Navbar from "./Navbar";
 import Hero from "./sections/Hero";
 import About from "./sections/About";
+import Experience from "./sections/Experience";
+import Leadership from "./sections/Leadership";
+import Education from "./sections/Education";
 import Skills from "./sections/Skills";
 import Projects from "./sections/Projects";
 import Contact from "./sections/Contact";
@@ -23,8 +26,11 @@ export default function Site() {
       <main>
         <Hero ready={ready} />
         <About />
+        <Experience />
         <Skills />
         <Projects />
+        <Leadership />
+        <Education />
         <Contact />
       </main>
       <Footer />

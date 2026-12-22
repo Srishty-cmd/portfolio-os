@@ -2,11 +2,11 @@ import Reveal, { SectionTitle } from "../Reveal";
 import { PROFILE } from "@/lib/config";
 
 const FACTS = [
-  ["NAME", PROFILE.name],
-  ["ROLE", PROFILE.role],
-  ["EDUCATION", `BCA — class of '27`],
+  ["NAME", "Srishty"],
+  ["ROLE", "Full Stack Engineer"],
+  ["EDUCATION", "BCA — Netaji Subhas University, '27"],
   ["BASE", PROFILE.location],
-  ["MISSION", PROFILE.tagline],
+  ["LANGUAGES", "English · Hindi"],
 ];
 
 export default function About() {
@@ -26,19 +26,16 @@ export default function About() {
               <p>
                 <span className="text-lime">$</span> cat about.txt
               </p>
+              <p className="font-sans text-base leading-relaxed text-dim">{PROFILE.summary}</p>
               <p className="font-sans text-base leading-relaxed text-dim">
-                I&apos;m Srishty, a BCA student (batch of 2027) who loves turning ideas into working software. I
-                build full-stack applications with the MERN stack and enjoy polishing the details that make an
-                interface feel alive — motion, sound, and small touches of personality.
-              </p>
-              <p className="font-sans text-base leading-relaxed text-dim">
-                Alongside web development I practice C / C++ and data structures to keep my fundamentals sharp,
-                and I ship my work publicly on GitHub.
+                Currently a Full Stack Engineer at Techcoder Software, with past experience as a Web Development
+                Intern. Outside of code I&apos;ve led CBNCC as President, served as a Google Student Ambassador,
+                and organized workshops, hackathons and literacy drives on campus.
               </p>
               <p>
                 <span className="text-lime">$</span> <span className="cursor">status --now</span>
               </p>
-              <p className="text-lime">▸ learning, building, shipping.</p>
+              <p className="text-lime">▸ building, leading, shipping.</p>
             </div>
           </div>
 

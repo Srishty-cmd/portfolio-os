@@ -10,6 +10,46 @@ type Status = "idle" | "sending" | "sent" | "error";
 const field =
   "w-full border border-line bg-void/80 px-3 py-2.5 font-mono text-sm text-ice outline-none transition placeholder:text-dim/60 focus:border-lime focus:shadow-[0_0_0_1px_#b6ff3b]";
 
+function RevealEmail({ email }: { email: string }) {
+  const [shown, setShown] = useState(false);
+  const [copied, setCopied] = useState(false);
+  return (
+    <div className="panel p-4 font-mono text-sm">
+      <span className="mb-1 block text-[11px] text-coral">[EMAIL]</span>
+      {shown ? (
+        <div className="flex flex-wrap items-center gap-3">
+          <a href={`mailto:${email}`} onClick={() => sfx.beep()} className="text-ice underline-offset-4 hover:text-lime hover:underline">
+            {email} ↗
+          </a>
+          <button
+            onClick={async () => {
+              await navigator.clipboard?.writeText(email);
+              setCopied(true);
+              sfx.ok();
+              setTimeout(() => setCopied(false), 1500);
+            }}
+            className="border border-line px-2 py-0.5 text-[11px] text-dim transition hover:border-lime hover:text-lime"
+          >
+            {copied ? "COPIED ✓" : "COPY"}
+          </button>
+        </div>
+      ) : (
+        <button
+          onClick={() => {
+            initAudio();
+            sfx.granted();
+            setShown(true);
+          }}
+          onMouseEnter={() => sfx.blip()}
+          className="border border-coral/60 bg-coral/10 px-3 py-1.5 text-xs font-bold tracking-widest text-coral transition hover:bg-coral hover:text-void"
+        >
+          [ REVEAL EMAIL ]
+        </button>
+      )}
+    </div>
+  );
+}
+
 export default function Contact() {
   const [status, setStatus] = useState<Status>("idle");
   const [note, setNote] = useState("");
@@ -53,7 +93,7 @@ export default function Contact() {
   return (
     <section id="contact" className="border-t border-line bg-panel/30 py-24">
       <Reveal className="mx-auto max-w-7xl px-4 sm:px-6">
-        <SectionTitle idx="04" tag="COMMS" title="OPEN A CHANNEL" />
+        <SectionTitle idx="07" tag="COMMS" title="OPEN A CHANNEL" />
         <div className="grid gap-8 lg:grid-cols-12">
           <div data-r className="space-y-4 lg:col-span-5">
             <p className="text-base leading-relaxed text-dim">
@@ -62,9 +102,6 @@ export default function Contact() {
             {[
               { k: "GITHUB", v: `@${PROFILE.handle}`, href: PROFILE.github, c: "text-lime" },
               { k: "LINKEDIN", v: "srishty", href: PROFILE.linkedin, c: "text-violet" },
-              ...(PROFILE.email
-                ? [{ k: "EMAIL", v: PROFILE.email, href: `mailto:${PROFILE.email}`, c: "text-coral" }]
-                : []),
             ].map((l) => (
               <a
                 key={l.k}
@@ -79,6 +116,7 @@ export default function Contact() {
                 <span className="text-ice">{l.v} ↗</span>
               </a>
             ))}
+            {PROFILE.email && <RevealEmail email={PROFILE.email} />}
           </div>
 
           <form data-r onSubmit={submit} className="panel space-y-4 p-6 lg:col-span-7">

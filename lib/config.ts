@@ -17,8 +17,11 @@ export const PROFILE = {
 export const NAV = [
   { id: "home", label: "HOME" },
   { id: "about", label: "ABOUT" },
+  { id: "experience", label: "EXPERIENCE" },
   { id: "skills", label: "SKILLS" },
   { id: "projects", label: "PROJECTS" },
+  { id: "community", label: "COMMUNITY" },
+  { id: "education", label: "EDUCATION" },
   { id: "contact", label: "CONTACT" },
 ] as const;
 
