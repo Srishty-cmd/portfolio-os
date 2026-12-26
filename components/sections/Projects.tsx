@@ -357,6 +357,7 @@ export default function Projects() {
       stack: ms.stack,
       line: ms.line ?? "",
       image: ms.image,
+      href: `${PROFILE.github}/${ms.repo}`,
       caseStudy: ms.caseStudy,
     },
     {
