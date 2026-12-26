@@ -112,6 +112,7 @@ type CardData = {
   image?: string;
   repo?: GhRepo;
   href?: string;
+  live?: string;
   caseStudy?: CaseStudy;
   note?: string;
 };
@@ -232,9 +233,9 @@ function ProjectCard({
                 [ CASE FILE ]
               </button>
             )}
-            {c.repo?.homepage && (
+            {(c.live || c.repo?.homepage) && (
               <a
-                href={c.repo.homepage}
+                href={c.live || c.repo?.homepage || undefined}
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={() => sfx.beep()}
@@ -349,6 +350,7 @@ export default function Projects() {
       blurb: FLAGSHIP.summary,
       line: FLAGSHIP.line,
       caseStudy: FLAGSHIP.caseStudy,
+      live: FLAGSHIP.url,
       note: "Company project · no public repository",
     },
     {
