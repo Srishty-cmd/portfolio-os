@@ -230,11 +230,12 @@ export const LEADERSHIP: Role[] = [
   },
 ];
 
-export const EDUCATION: { school: string; degree: string; period: string }[] = [
+export const EDUCATION: { school: string; degree: string; period: string; score?: string }[] = [
   {
     school: "Netaji Subhas University",
     degree: "Bachelor of Computer Applications (BCA)",
     period: "Jul 2024 – Jun 2027",
+    score: "Aggregate 85.9% (Sem 1–4)",
   },
   {
     school: "The Graduate School College for Women, Jamshedpur",

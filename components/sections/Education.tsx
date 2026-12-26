@@ -29,6 +29,11 @@ export default function Education() {
                     {e.school}
                   </h3>
                   <p className="mt-2 text-sm text-dim">{e.degree}</p>
+                  {e.score && (
+                    <p className="mt-3 font-mono text-xs text-lime">
+                      ▸ {e.score}
+                    </p>
+                  )}
                 </div>
                 <div className="mt-4 border-t border-line pt-3 font-mono text-xs text-violet">
                   {e.period}
