@@ -136,7 +136,7 @@ export const FEATURED: {
         "Designed the responsive UI for a better user experience",
       ],
       source:
-        "Source: repository code (private repository) and résumé. Features listed are those present in the codebase.",
+        "Source: repository code and résumé. Features listed are those present in the codebase.",
     },
   },
 ];

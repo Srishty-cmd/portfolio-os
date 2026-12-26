@@ -351,7 +351,7 @@ export default function Projects() {
       key: ms.repo,
       idx: 1,
       name: ms.title,
-      status: "PRIVATE REPO",
+      status: "CODE AVAILABLE",
       statusClass: "text-violet",
       blurb: ms.blurb,
       stack: ms.stack,
