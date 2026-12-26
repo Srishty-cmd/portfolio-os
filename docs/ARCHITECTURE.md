@@ -160,7 +160,7 @@ Copy `.env.example` → `.env.local`. `.env*` is git-ignored (except the example
 ### Added since the first build
 - **RecruiterStrip** under the hero: résumé · LinkedIn · GitHub · reveal-email
 - **Plain view** (`lib/prefs.ts`) and a static SVG robot when WebGL is unavailable; themed 404; GitHub Actions CI (tsc · lint · build)
-- **Projects** are now three equal cards (MeetCircle, Frameloop, iSkoolMate), each with a **CASE FILE** modal written only from facts in the repos, docs and résumé. Frameloop's built and planned work are kept in separate sections. iSkoolMate's case file is deliberately minimal (company project, no public repository)
+- **Projects** are now three equal cards (iSkoolMate, MeetSphere, Frameloop), each with a **CASE FILE** modal written only from facts in the repos, docs and résumé. Frameloop's built and planned work are kept in separate sections. iSkoolMate's case file is deliberately minimal (company project, no public repository)
 - Below the cards: one **scrollable live GitHub feed** (up to 30 items, repo names link to GitHub) and a "view all repositories" link. The old repo tag wall and the other five project cards were removed
 - **Robot intro**: click the robot or `HEAR INTRO` for a spoken intro with live captions (`lib/intro.ts`, `public/intro.wav`); the boot also plays a short welcome clip
 - **Visitor counter** in the footer via `/api/visits`
@@ -172,7 +172,7 @@ Copy `.env.example` → `.env.local`. `.env*` is git-ignored (except the example
 - Replace `public/resume.pdf` with a version without phone number and email (the repo is public, so the current file is exposed)
 - iSkoolMate facts that can be shared (modules, role details, tech stack) for its case file
 - Real About-section text in the owner's own voice
-- MeetCircle: sample data and a demo login, then a live URL
+- MeetSphere: a screenshot for its card, sample data and a demo login, then a live URL
 - Short descriptions on the GitHub repos
 
 ## 10. Git workflow

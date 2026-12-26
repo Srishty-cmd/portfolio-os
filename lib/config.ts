@@ -95,7 +95,7 @@ export type CaseStudy = {
   source?: string;
 };
 
-/** Featured = the code projects shown as cards. Everything else lives in the GitHub wall. Optional `image`: put a screenshot in public/projects/ and set e.g. "/projects/meetcircle.png". */
+/** Featured = the code projects shown as cards. Everything else lives in the GitHub wall. Optional `image`: put a screenshot in public/projects/ and set e.g. "/projects/meetsphere.png". */
 export const FEATURED: {
   repo: string;
   title: string;
@@ -106,28 +106,28 @@ export const FEATURED: {
   caseStudy?: CaseStudy;
 }[] = [
   {
-    repo: "meetcircle",
-    image: "/projects/meetcircle.jpg",
-    title: "MeetCircle",
+    repo: "meet-sphere",
+    title: "MeetSphere",
     blurb:
-      "Event platform to discover and organize meetups, with live group chat and video meetings.",
+      "Event and team collaboration platform with AI event prep, live group chat and video meetings.",
     stack: ["React", "Node.js", "MongoDB", "Socket.IO"],
-    line: "Auth · events · dashboard · chat · video",
+    line: "Events · AI prep · chat · video",
     caseStudy: {
       tagline:
-        "A platform for discovering and organizing meetups, sports and local events.",
+        "A platform for organizing events and collaborating in team spaces.",
       features: [
         "User accounts with JWT authentication and hashed passwords",
         "Event creation, event list and event detail pages",
         "Personal dashboard with event management and participant tracking",
         "Interest groups with real-time group messaging (Socket.IO)",
-        "Event preparation module for planning an event before it happens",
+        "AI event preparation blueprints and an @ai assistant in group chat (Gemini)",
         "Video meetings through a Jitsi integration; file uploads via Multer",
       ],
       architecture: [
         "React (React Router, Axios) single-page frontend with responsive CSS",
         "Express REST API organised into routes → controllers → models, with auth middleware",
         "MongoDB via Mongoose — models: User, Event, EventPrep, Group, Message",
+        "Gemini API called from the backend only, so the key never reaches the browser",
         "Socket.IO server + client for live chat",
       ],
       contribution: [
@@ -135,6 +135,8 @@ export const FEATURED: {
         "Developed the REST APIs that handle event data",
         "Designed the responsive UI for a better user experience",
       ],
+      source:
+        "Source: repository code (private repository) and résumé. Features listed are those present in the codebase.",
     },
   },
 ];

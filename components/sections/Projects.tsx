@@ -338,45 +338,43 @@ function Feed() {
 export default function Projects() {
   const { data } = useGithub();
   const find = (name: string) => data?.repos.find((r) => r.name === name);
-  const mc = FEATURED[0];
+  const ms = FEATURED[0];
   const cards: CardData[] = [
     {
-      key: mc.repo,
+      key: "iskoolmate",
       idx: 0,
-      name: mc.title,
-      status: "CODE AVAILABLE",
+      name: FLAGSHIP.name,
+      status: FLAGSHIP.status,
       statusClass: "text-lime",
-      blurb: mc.blurb,
-      stack: mc.stack,
-      line: mc.line ?? "",
-      image: mc.image,
-      repo: find(mc.repo),
-      href: find(mc.repo)?.url ?? `${PROFILE.github}/${mc.repo}`,
-      caseStudy: mc.caseStudy,
+      blurb: FLAGSHIP.summary,
+      line: FLAGSHIP.line,
+      caseStudy: FLAGSHIP.caseStudy,
+      note: "Company project · no public repository",
+    },
+    {
+      key: ms.repo,
+      idx: 1,
+      name: ms.title,
+      status: "PRIVATE REPO",
+      statusClass: "text-violet",
+      blurb: ms.blurb,
+      stack: ms.stack,
+      line: ms.line ?? "",
+      image: ms.image,
+      caseStudy: ms.caseStudy,
     },
     {
       key: IN_PROGRESS.repo,
-      idx: 1,
+      idx: 2,
       name: IN_PROGRESS.name,
       status: IN_PROGRESS.status,
-      statusClass: "text-violet",
+      statusClass: "text-coral",
       blurb: IN_PROGRESS.summary,
       stack: IN_PROGRESS.stack,
       line: IN_PROGRESS.line,
       repo: find(IN_PROGRESS.repo),
       href: `${PROFILE.github}/${IN_PROGRESS.repo}`,
       caseStudy: IN_PROGRESS.caseStudy,
-    },
-    {
-      key: "iskoolmate",
-      idx: 2,
-      name: FLAGSHIP.name,
-      status: FLAGSHIP.status,
-      statusClass: "text-coral",
-      blurb: FLAGSHIP.summary,
-      line: FLAGSHIP.line,
-      caseStudy: FLAGSHIP.caseStudy,
-      note: "Company project · no public repository",
     },
   ];
 
