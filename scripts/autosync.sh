@@ -9,7 +9,7 @@ git remote get-url origin >/dev/null 2>&1 || exit 0
 
 if [ -n "$(git status --porcelain)" ]; then
   git add -A
-  git commit -q -m "chore: auto-sync $(date '+%Y-%m-%d %H:%M')" -m "Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>" || exit 0
+  git commit -q -m "chore: auto-sync $(date '+%Y-%m-%d %H:%M')" || exit 0
 fi
 
 # push if local is ahead of origin (covers commits made manually earlier in the turn)
