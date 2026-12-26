@@ -241,11 +241,13 @@ export const EDUCATION: { school: string; degree: string; period: string; score?
     school: "The Graduate School College for Women, Jamshedpur",
     degree: "Intermediate — Commerce",
     period: "Mar 2024",
+    score: "Percentage 84.4%",
   },
   {
     school: "Govind Vidyalaya Tamulia",
     degree: "Matriculation",
     period: "Mar 2022",
+    score: "Percentage 87.4%",
   },
 ];
 
