@@ -59,8 +59,8 @@ export async function GET() {
       active: Date.now() - new Date(r.pushed_at).getTime() < 7 * 86_400_000,
     }));
 
-  // Recent public events, topped up with each repo's latest push (for repos with no recent event)
-  // so the feed is never blank or a single line. Newest first.
+  // Recent public events, topped up with each repo's latest push when the events API (which can lag
+  // by days) does not have it yet, so the feed is current and never blank. Newest first.
   const fromEvents = (events ?? []).slice(0, 30).map((e) => ({
     id: e.id,
     kind: e.type.replace("Event", "").toUpperCase(),
@@ -70,9 +70,11 @@ export async function GET() {
       (e.type === "PublicEvent" ? "repository made public" : (e.payload.ref_type ?? "activity")),
     at: e.created_at,
   }));
-  const covered = new Set(fromEvents.map((f) => f.repo));
+  // A push counts as covered only if that repo has an event at least as recent (10 min slack).
+  const covered = (r: { name: string; pushedAt: string }) =>
+    fromEvents.some((f) => f.repo === r.name && +new Date(f.at) >= +new Date(r.pushedAt) - 600_000);
   const fromPushes = cleanRepos
-    .filter((r) => !covered.has(r.name))
+    .filter((r) => !covered(r))
     .map((r) => ({
       id: `${r.name}-${r.pushedAt}`,
       kind: "PUSH",
