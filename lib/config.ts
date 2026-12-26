@@ -308,7 +308,7 @@ export const IN_PROGRESS = {
 
 export const FLAGSHIP = {
   name: "iSkoolMate",
-  image: "/projects/iskoolmate.jpg",
+  image: "/projects/iskoolmate-logo.jpg",
   url: "https://www.iskoolmate.com/",
   tags: ["ERP", "School Management", "Web App"],
   type: "ERP-based school management system",
