@@ -112,9 +112,8 @@ type CardData = {
   image?: string;
   repo?: GhRepo;
   href?: string;
-  live?: string;
+  hrefLabel?: string;
   caseStudy?: CaseStudy;
-  note?: string;
 };
 
 function ProjectCard({
@@ -181,15 +180,12 @@ function ProjectCard({
             <span className="h-1.5 w-1.5 animate-ping rounded-full bg-current" />{" "}
             {c.status}
           </span>
-          {c.repo && (
-            <span className="text-dim">pushed {timeAgo(c.repo.pushedAt)}</span>
-          )}
         </div>
 
         <h3 className="font-pixel text-3xl uppercase tracking-wide text-ice">
           {c.name}
         </h3>
-        <p className="mt-2 text-sm leading-relaxed text-dim">{c.blurb}</p>
+        <p className="mt-2 min-h-[3lh] text-sm leading-relaxed text-dim">{c.blurb}</p>
 
         {c.stack && (
           <div className="mt-4 flex flex-wrap gap-1.5">
@@ -219,7 +215,7 @@ function ProjectCard({
                 onClick={() => sfx.beep()}
                 className="border border-lime bg-lime/10 px-3 py-1.5 font-bold text-lime transition hover:bg-lime hover:text-void active:scale-95"
               >
-                [ CODE ↗ ]
+                [ {c.hrefLabel ?? "CODE"} ↗ ]
               </a>
             )}
             {c.caseStudy && (
@@ -233,9 +229,9 @@ function ProjectCard({
                 [ CASE FILE ]
               </button>
             )}
-            {(c.live || c.repo?.homepage) && (
+            {c.repo?.homepage && (
               <a
-                href={c.live || c.repo?.homepage || undefined}
+                href={c.repo.homepage}
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={() => sfx.beep()}
@@ -243,9 +239,6 @@ function ProjectCard({
               >
                 [ LIVE ↗ ]
               </a>
-            )}
-            {c.note && (
-              <span className="py-1.5 text-[11px] text-dim">{c.note}</span>
             )}
           </div>
         </div>
@@ -350,8 +343,9 @@ export default function Projects() {
       blurb: FLAGSHIP.summary,
       line: FLAGSHIP.line,
       caseStudy: FLAGSHIP.caseStudy,
-      live: FLAGSHIP.url,
-      note: "Company project · no public repository",
+      stack: FLAGSHIP.tags,
+      href: FLAGSHIP.url,
+      hrefLabel: "LIVE",
     },
     {
       key: ms.repo,

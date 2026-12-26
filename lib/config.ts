@@ -307,6 +307,7 @@ export const IN_PROGRESS = {
 export const FLAGSHIP = {
   name: "iSkoolMate",
   url: "https://www.iskoolmate.com/",
+  tags: ["ERP", "School Management", "Web App"],
   type: "ERP-based school management system",
   org: "Techcoder Software (OPC) Pvt. Ltd.",
   role: "Full Stack Engineer",
