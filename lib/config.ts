@@ -273,7 +273,7 @@ export const INTERESTS = [
 export const IN_PROGRESS = {
   name: "Frameloop",
   repo: "FrameLoop",
-  image: "/projects/frameloop.jpg",
+  image: "/projects/frameloop-logo.jpg",
   status: "IN PROGRESS",
   summary:
     "Circular eyewear marketplace for India: buy, sell, exchange and donate pre-owned spectacles. Academic project.",
