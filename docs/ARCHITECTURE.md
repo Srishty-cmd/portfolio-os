@@ -172,7 +172,7 @@ Copy `.env.example` → `.env.local`. `.env*` is git-ignored (except the example
 - Replace `public/resume.pdf` with a version without phone number and email (the repo is public, so the current file is exposed)
 - iSkoolMate facts that can be shared (modules, role details, tech stack) for its case file
 - Real About-section text in the owner's own voice
-- MeetSphere: a screenshot for its card, sample data and a demo login, then a live URL
+- MeetSphere: sample data and a demo login, then a live URL
 - Short descriptions on the GitHub repos
 
 ## 10. Git workflow

@@ -108,6 +108,7 @@ export const FEATURED: {
   {
     repo: "meet-sphere",
     title: "MeetSphere",
+    image: "/projects/meetsphere.jpg",
     blurb:
       "Event and team collaboration platform with AI event prep, live group chat and video meetings.",
     stack: ["React", "Node.js", "MongoDB", "Socket.IO"],
@@ -272,6 +273,7 @@ export const INTERESTS = [
 export const IN_PROGRESS = {
   name: "Frameloop",
   repo: "FrameLoop",
+  image: "/projects/frameloop.jpg",
   status: "IN PROGRESS",
   summary:
     "Circular eyewear marketplace for India: buy, sell, exchange and donate pre-owned spectacles. Academic project.",
@@ -306,6 +308,7 @@ export const IN_PROGRESS = {
 
 export const FLAGSHIP = {
   name: "iSkoolMate",
+  image: "/projects/iskoolmate.jpg",
   url: "https://www.iskoolmate.com/",
   tags: ["ERP", "School Management", "Web App"],
   type: "ERP-based school management system",
