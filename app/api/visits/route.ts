@@ -8,8 +8,11 @@ import path from "node:path";
  *  - development: a local file (.data/visits.json, git-ignored) so you can see it work.
  */
 const KEY = "srishty-os:visits";
-const URL_ = process.env.UPSTASH_REDIS_REST_URL;
-const TOKEN = process.env.UPSTASH_REDIS_REST_TOKEN;
+// Tolerate values pasted with quotes, spaces, a "NAME=" prefix or a trailing slash.
+const clean = (v?: string) =>
+  v?.trim().replace(/^UPSTASH_REDIS_REST_(URL|TOKEN)=/, "").replace(/^["']+|["']+$/g, "").trim();
+const URL_ = clean(process.env.UPSTASH_REDIS_REST_URL)?.replace(/\/+$/, "");
+const TOKEN = clean(process.env.UPSTASH_REDIS_REST_TOKEN);
 const FILE = path.join(process.cwd(), ".data", "visits.json");
 
 async function upstash(cmd: "get" | "incr"): Promise<number> {
@@ -41,8 +44,11 @@ async function run(cmd: "get" | "incr") {
     if (URL_ && TOKEN) return NextResponse.json({ count: await upstash(cmd) });
     if (process.env.NODE_ENV !== "production") return NextResponse.json({ count: await file(cmd) });
     return NextResponse.json({ error: "not_configured" }, { status: 501 });
-  } catch {
-    return NextResponse.json({ error: "unavailable" }, { status: 503 });
+  } catch (e) {
+    // "upstash 401" = wrong token; "network" = wrong or unreachable URL. Never includes the values.
+    const reason = e instanceof Error && /^upstash \d+$/.test(e.message) ? e.message : "network";
+    console.error("visits:", reason);
+    return NextResponse.json({ error: "unavailable", reason }, { status: 503 });
   }
 }
 
