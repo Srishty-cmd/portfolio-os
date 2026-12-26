@@ -108,7 +108,7 @@ export const FEATURED: {
   {
     repo: "meet-sphere",
     title: "MeetSphere",
-    image: "/projects/meetsphere.jpg",
+    image: "/projects/meetsphere-logo.jpg",
     blurb:
       "Event and team collaboration platform with AI event prep, live group chat and video meetings.",
     stack: ["React", "Node.js", "MongoDB", "Socket.IO"],
